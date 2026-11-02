@@ -158,9 +158,17 @@ pipeline {
             // Replace dots with dashes in version because the Heroku URL requires dashes
             VERSION_FOR_HEROKU = "${VERSION.replace('.', '-')}"
             HEROKU_TEAM = "bloomreach"
+            // The heroku CLI is not a workspace dependency; scripts/heroku_cli.sh runs this version through npx
+            HEROKU_CLI_VERSION = "11.11.0"
           }
 
           stages {
+            stage('Install Heroku CLI') {
+              steps {
+                // Populate the npx cache once so the parallel deploy cells below don't install it concurrently
+                sh 'npx --yes "heroku@${HEROKU_CLI_VERSION}" --version'
+              }
+            }
             stage('Deploy apps') {
               matrix {
                 axes {

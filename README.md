@@ -127,6 +127,10 @@ Generally speaking for any kind of development one would:
 #### Prerequisites
 * You need access to the npm @bloomreach organization and rights to publish packages
 * You need access to the heroku dashboard and rights to deploy apps
+* To delete old example apps with `scripts/cleanup_heroku_apps.sh` you need to be logged in to the Heroku CLI
+  (`heroku login`, or `npx heroku@11.11.0 login` without a global install).
+  The CLI is not a workspace dependency: the scripts use a globally installed `heroku` if present, otherwise they run the
+  pinned version (`HEROKU_CLI_VERSION` in `scripts/heroku_cli.sh`) through `npx`
 * You need access to the SPA SDK Jira project to manage releases
 
 #### Steps
