@@ -132,7 +132,7 @@ pipeline {
       stages {
         stage('Fetch tags') {
           steps {
-            sshagent (credentials: ['a9511950-0b5d-4727-aa82-a0d7f205b1f4']) {
+            sshagent (credentials: ['gitlab-jenkins-deploy-spa-sdk']) {
               sh 'git fetch --tags'
             }
           }
