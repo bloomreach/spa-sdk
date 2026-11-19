@@ -44,8 +44,7 @@
   "devDependencies": {
     "@changesets/cli": "2.31.1",
     "auto-changelog": "2.7.0",
-    "glob": "10.5.0",
-    "npx": "10.2.2"
+    "glob": "10.5.0"
   },
   "auto-changelog": {
     "hideCredit": true,

@@ -79,9 +79,6 @@ importers:
       glob:
         specifier: 10.5.0
         version: 10.5.0
-      npx:
-        specifier: 10.2.2
-        version: 10.2.2
 
   docs:
     dependencies:
@@ -23536,15 +23533,6 @@ packages:
       path-key: 4.0.0
       unicorn-magic: 0.3.0
     dev: false
-
-  /npx@10.2.2:
-    resolution: {integrity: sha512-eImmySusyeWphzs5iNh791XbZnZG0FSNvM4KSah34pdQQIDsdTDhIwg1sjN3AIVcjGLpbQ/YcfqHPshKZQK1fA==}
-    deprecated: This package is now part of the npm CLI.
-    hasBin: true
-    dev: true
-    bundledDependencies:
-      - npm
-      - libnpx
 
   /nth-check@1.0.2:
     resolution: {integrity: sha512-WeBOdju8SnzPN5vTUJYxYUxLeXpCaVP5i5e0LF8fg7WORF2Wd7wFX/pk0tYZk7s8T+J7VLy0Da6J1+wCT0AtHg==}
