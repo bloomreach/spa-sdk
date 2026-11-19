@@ -161,6 +161,13 @@ pipeline {
           }
 
           stages {
+            stage('Install Heroku CLI') {
+              steps {
+                // The heroku CLI is not a workspace dependency; scripts/heroku_cli.sh runs the pinned version through npx.
+                // Populate the npx cache once, via pnpm like the deploy cells, so they don't install it concurrently
+                sh 'pnpm exec bash -c "source scripts/heroku_cli.sh && heroku --version"'
+              }
+            }
             stage('Deploy apps') {
               matrix {
                 axes {

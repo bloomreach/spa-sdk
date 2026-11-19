@@ -2,6 +2,8 @@
 
 set -e
 
+source "$(dirname "${BASH_SOURCE[0]}")/heroku_cli.sh"
+
 HEROKU_TEAM="bloomreach"
 APP_TYPE=$2;
 APP_FRAMEWORK=$3;
