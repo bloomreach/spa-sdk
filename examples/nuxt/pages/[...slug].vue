@@ -22,7 +22,7 @@
           <nav class="navbar navbar-expand-sm navbar-dark sticky-top bg-dark" role="navigation">
             <div class="container">
               <nuxt-link :to="page.getUrl('/')" class="navbar-brand">
-                {{ page.getTitle() || 'brXM + Nuxt = ♥' }}
+                {{ page.getTitle() || 'Bloomreach Content + Nuxt = ♥' }}
               </nuxt-link>
               <div class="collapse navbar-collapse">
                 <br-component component="menu"/>

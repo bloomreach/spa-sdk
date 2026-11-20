@@ -1,5 +1,5 @@
 # Nuxt SSR SPA
-Example Nuxt SPA using the Bloomreach Experience [Vue.js SDK](https://www.npmjs.com/package/@bloomreach/vue-sdk).
+Example Nuxt SPA using the Bloomreach Content [Vue.js SDK](https://www.npmjs.com/package/@bloomreach/vue-sdk).
 
 ## Install and run
 

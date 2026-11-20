@@ -1,5 +1,5 @@
 # Vue CSR SPA
-Example Vue SPA using the Bloomreach Experience [Vue SDK](https://www.npmjs.com/package/@bloomreach/vue-sdk).  This project was
+Example Vue SPA using the Bloomreach Content [Vue SDK](https://www.npmjs.com/package/@bloomreach/vue-sdk).  This project was
 generated with [Create Vue](https://github.com/vuejs/create-vue).
 
 ## Install and run

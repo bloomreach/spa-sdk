@@ -1,6 +1,6 @@
 # Angular CSR/SSR SPA
 
-Example Angular SPA using the Bloomreach Experience [Angular SDK](https://www.npmjs.com/package/@bloomreach/ng-sdk).  This project was
+Example Angular SPA using the Bloomreach Content [Angular SDK](https://www.npmjs.com/package/@bloomreach/ng-sdk).  This project was
 generated with [Angular CLI](https://github.com/angular/angular-cli).
 
 
