@@ -23,7 +23,7 @@ export default function RootLayout({children}: { children: ReactNode }) {
     <html lang="en">
     <head>
       <meta charSet="utf-8"/>
-      <meta name="description" content="Example Next.js SPA for Bloomreach Experience"/>
+      <meta name="description" content="Example Next.js SPA for Bloomreach Content"/>
       <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
       <link rel="icon" type="image/svg+xml" href="/bloomreach-logo-icon.svg"/>
@@ -35,7 +35,7 @@ export default function RootLayout({children}: { children: ReactNode }) {
         crossOrigin="anonymous"
       />
 
-      <title>brXM + Next.js = ♥️</title>
+      <title>Bloomreach Content + Next.js = ♥️</title>
     </head>
     <body>
       <div className="d-flex flex-column vh-100">

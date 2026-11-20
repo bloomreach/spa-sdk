@@ -22,7 +22,7 @@
           <nav class="navbar navbar-expand-sm navbar-dark sticky-top bg-dark" role="navigation">
             <div class="container">
               <router-link :to="page.getUrl('/')" class="navbar-brand">
-                {{ page.getTitle() || 'brXM + Vue.js = ♥' }}
+                {{ page.getTitle() || 'Bloomreach Content + Vue.js = ♥' }}
               </router-link>
               <div class="collapse navbar-collapse">
                 <br-component component="menu"/>

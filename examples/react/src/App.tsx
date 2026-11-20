@@ -53,7 +53,7 @@ export default function App(): JSX.Element {
               <nav className="navbar navbar-expand-sm navbar-dark sticky-top bg-dark" role="navigation">
                 <div className="container">
                   <Link to={page.getUrl('/')} className="navbar-brand">
-                    {page.getTitle() || 'brXM + React = ♥️'}
+                    {page.getTitle() || 'Bloomreach Content + React = ♥️'}
                   </Link>
                   <div className="collapse navbar-collapse">
                     <BrComponent path="menu" page={page} mapping={pageMapping} component={component}>

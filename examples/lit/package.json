@@ -1,6 +1,6 @@
 {
   "name": "@bloomreach/example-lit",
-  "description": "Example Lit SPA for Bloomreach Experience",
+  "description": "Example Lit SPA for Bloomreach Content",
   "version": "28.2.0",
   "private": true,
   "type": "module",

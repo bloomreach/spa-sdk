@@ -1,6 +1,6 @@
 {
   "name": "@bloomreach/example-angular",
-  "description": "Example Angular SPA for Bloomreach Experience",
+  "description": "Example Angular SPA for Bloomreach Content",
   "version": "28.2.0",
   "private": true,
   "scripts": {

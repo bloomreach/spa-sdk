@@ -1,6 +1,6 @@
 # Next.js SSR SPA
 
-Example Next.js SPA using the Bloomreach Experience [React SDK](https://www.npmjs.com/package/@bloomreach/react-sdk).  The app uses
+Example Next.js SPA using the Bloomreach Content [React SDK](https://www.npmjs.com/package/@bloomreach/react-sdk).  The app uses
 unversal framework [Next.js](https://github.com/zeit/next.js) for creating
 isomorphic React applications.
 

@@ -1,7 +1,7 @@
 {
   "name": "@bloomreach/example-next",
   "version": "28.2.0",
-  "description": "Example Next.js SPA for Bloomreach Experience",
+  "description": "Example Next.js SPA for Bloomreach Content",
   "private": true,
   "author": "Bloomreach B.V.",
   "license": "Apache-2.0",

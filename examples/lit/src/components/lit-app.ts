@@ -98,7 +98,7 @@ export class LitApp extends LitElement {
                 class="navbar-brand"
                 @click=${handleInternalLinkClick}
               >
-                ${this._page?.getTitle() || 'brXM + Lit = \u2764\uFE0F'}
+                ${this._page?.getTitle() || 'Bloomreach Content + Lit = \u2764\uFE0F'}
               </a>
               <div class="collapse navbar-collapse">
                 <lit-menu></lit-menu>
