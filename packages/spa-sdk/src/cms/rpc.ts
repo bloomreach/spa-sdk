@@ -132,7 +132,6 @@ export abstract class Rpc<
   private processEvent(event: Event): void {
     // event.event is a dynamic wire-protocol string that cannot be statically
     // verified as a key of TRemoteEvents, but is guaranteed correct at runtime.
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (this as any).emit(event.event, event.payload);
   }
 

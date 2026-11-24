@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-import { Component, Page } from '@bloomreach/spa-sdk';
+import { Component } from '@bloomreach/spa-sdk';
 import React from 'react';
 import { BrNode } from './BrNode';
-import { BrProps, BrMapping } from './BrProps';
+import { BrProps } from './BrProps';
 
 /**
  * Render props pattern interface for BrComponent component.

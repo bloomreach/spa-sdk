@@ -44,7 +44,7 @@
   "scripts": {
     "build": "rollup -c rollup.config.js",
     "dev": "rollup -c rollup.config.js --watch",
-    "lint": "eslint --ext js,ts,tsx src",
+    "lint": "eslint src",
     "test": "jest --coverage"
   },
   "browserslist": [
@@ -61,7 +61,8 @@
     "@babel/plugin-transform-private-property-in-object": "7.25.9",
     "@babel/preset-env": "7.29.7",
     "@babel/preset-react": "7.29.7",
-    "@bloomreach/eslint-config-react": "1.2.0",
+    "@bloomreach/eslint-config-react": "1.3.0",
+    "@eslint/eslintrc": "3.3.7",
     "@rollup/plugin-babel": "5.3.0",
     "@rollup/plugin-terser": "1.0.0",
     "@testing-library/jest-dom": "6.6.3",
@@ -69,11 +70,17 @@
     "@types/jest": "30.0.0",
     "@types/react": "19.1.2",
     "@types/react-dom": "19.1.2",
-    "@typescript-eslint/eslint-plugin": "5.49.0",
+    "@typescript-eslint/eslint-plugin": "8.53.0",
+    "@typescript-eslint/parser": "8.53.0",
     "babel-jest": "30.4.1",
     "babel-plugin-transform-async-to-promises": "0.8.15",
-    "eslint": "7.32.0",
+    "eslint": "9.39.5",
     "eslint-import-resolver-typescript": "2.4.0",
+    "eslint-plugin-import": "2.31.0",
+    "eslint-plugin-import-newlines": "1.4.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "5.2.0",
     "jest": "30.4.2",
     "jest-environment-jsdom": "30.4.1",
     "jest-junit": "17.0.0",
@@ -83,28 +90,7 @@
     "rollup-plugin-dts": "3.0.2",
     "rollup-plugin-typescript2": "0.31.2",
     "ts-jest": "29.4.11",
-    "typescript": "4.5.5"
-  },
-  "eslintConfig": {
-    "extends": "@bloomreach/eslint-config-react",
-    "rules": {
-      "react/require-default-props": "off",
-      "react/static-property-placement": "off",
-      "react/jsx-props-no-spreading": "off",
-      "import/no-cycle": "off"
-    },
-    "overrides": [
-      {
-        "files": "*.spec.tsx",
-        "rules": {
-          "react/jsx-props-no-spreading": "off",
-          "jsx-a11y/anchor-has-content": "off",
-          "jsx-a11y/anchor-is-valid": "off",
-          "@typescript-eslint/ban-ts-comment": "off",
-          "@typescript-eslint/no-empty-function": "off"
-        }
-      }
-    ]
+    "typescript": "4.9.5"
   },
   "jest": {
     "preset": "ts-jest",

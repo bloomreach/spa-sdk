@@ -163,7 +163,6 @@ describe('parseUrl', () => {
     expect(parsedParts).toEqual(parts);
     expect(Array.from(parsedSearchParams.entries())).toEqual(Array.from(searchParams.entries()));
   });
-  /* eslint-disable max-len */
 });
 
 describe('resolveUrl', () => {

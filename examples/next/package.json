@@ -17,11 +17,12 @@
     "swr": "2.2.5"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "3.3.7",
     "@types/cookie": "1.0.0",
     "@types/node": "20.17.9",
     "@types/react": "19.1.2",
     "@types/react-dom": "19.1.2",
-    "eslint": "8.57.1",
+    "eslint": "9.39.5",
     "eslint-config-next": "15.5.27",
     "postcss": "8.5.29",
     "typescript": "5.7.3"
@@ -30,11 +31,6 @@
     "dev": "next dev --turbopack --port 3003",
     "build": "next build",
     "start": "next start --port ${PORT:-3003}",
-    "lint": "eslint --ext js,ts,tsx ."
-  },
-  "eslintConfig": {
-    "extends": [
-      "eslint-config-next"
-    ]
+    "lint": "eslint ."
   }
 }
