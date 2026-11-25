@@ -72,7 +72,7 @@ export interface ContainerItemContent<T> {
 /**
  * Container item update event.
  */
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ContainerItemUpdateEvent {}
 
 export interface ContainerItemEvents {

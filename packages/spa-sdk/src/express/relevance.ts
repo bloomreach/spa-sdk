@@ -19,7 +19,6 @@ import { IncomingMessage, OutgoingMessage } from 'http';
 import { Configuration, Page } from '..';
 
 declare module 'http' {
-  // eslint-disable-next-line no-shadow
   interface IncomingMessage {
     visitor: Required<Configuration>['request']['visitor'];
   }

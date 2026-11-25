@@ -66,7 +66,6 @@ export function Menu({ component, page, isClientComponent }: BrProps): JSX.Eleme
       {/* buttons should only be rendered on the client side */}
       {isClientComponent && <BrManageMenuButton menu={menu} page={page} />}
       {menu.getItems().map((item, index) => (
-        // eslint-disable-next-line react/no-array-index-key
         <li key={index} className={`nav-item ${item.isSelected() ? 'active' : ''}`}>
           <MenuLink item={item} />
         </li>
