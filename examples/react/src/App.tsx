@@ -26,12 +26,12 @@ export default function App(): JSX.Element {
 
   let configuration: Configuration = {
     path: `${location.pathname}${location.search}`,
-    endpoint: process.env.REACT_APP_BRXM_ENDPOINT,
+    endpoint: import.meta.env.VITE_BRXM_ENDPOINT,
     httpClient: axios,
     debug: true,
   };
 
-  if (!process.env.REACT_APP_BRXM_ENDPOINT && process.env.REACT_APP_BR_MULTI_TENANT_SUPPORT) {
+  if (!import.meta.env.VITE_BRXM_ENDPOINT && import.meta.env.VITE_BR_MULTI_TENANT_SUPPORT) {
     const endpointQueryParameter = 'endpoint';
     const { searchParams } = extractSearchParams(configuration.path!, [endpointQueryParameter].filter(Boolean));
 

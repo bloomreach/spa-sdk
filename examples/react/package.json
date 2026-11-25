@@ -13,25 +13,12 @@
     "sanitize-html": "2.18.0"
   },
   "scripts": {
-    "build": "cross-env DISABLE_ESLINT_PLUGIN=true GENERATE_SOURCEMAP=false SKIP_PREFLIGHT_CHECK=true react-scripts build",
+    "build": "tsc && vite build",
     "lint": "eslint src",
-    "start": "serve build -sn -p 3002",
-    "dev": "cross-env DISABLE_ESLINT_PLUGIN=true BROWSER=NONE PORT=3002 GENERATE_SOURCEMAP=false SKIP_PREFLIGHT_CHECK=true react-scripts start"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "start": "serve dist -sn -p 3002",
+    "dev": "vite --port 3002"
   },
   "devDependencies": {
-    "@babel/plugin-transform-private-property-in-object": "7.25.9",
     "@bloomreach/eslint-config-react": "1.3.0",
     "@eslint/eslintrc": "3.3.7",
     "@types/react": "19.1.2",
@@ -39,7 +26,7 @@
     "@types/sanitize-html": "2.16.1",
     "@typescript-eslint/eslint-plugin": "8.53.0",
     "@typescript-eslint/parser": "8.53.0",
-    "cross-env": "7.0.3",
+    "@vitejs/plugin-react": "4.7.0",
     "eslint": "9.39.5",
     "eslint-import-resolver-typescript": "3.5.5",
     "eslint-plugin-import": "2.31.0",
@@ -47,8 +34,9 @@
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "5.2.0",
-    "react-scripts": "5.0.1",
     "serve": "14.2.6",
-    "typescript": "4.9.5"
+    "typescript": "5.9.3",
+    "vite": "6.4.5",
+    "vite-plugin-node-polyfills": "0.28.0"
   }
 }
