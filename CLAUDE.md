@@ -283,7 +283,7 @@ All framework SDKs provide an identical set of core components with framework-sp
 - **Vue**: Requires Vue 3.2.45+ (peer dependency)
 - **Angular**: Supports Angular 20+ (peer dependency)
 - **Lit**: Requires Lit 3.2+ and @lit/context 1.1+ (peer dependencies)
-- **Node.js**: Requires v20.0.0+ for development
+- **Node.js**: Requires v22.23.4+ for development
 
 ## Key Integration Points
 
