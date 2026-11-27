@@ -15,8 +15,8 @@
   "dependencies": {
     "@bloomreach/spa-sdk": "28.2.0",
     "@bloomreach/vue-sdk": "28.2.0",
-    "axios": "1.20.0",
-    "sanitize-html": "2.18.0",
+    "axios": "1.21.1",
+    "sanitize-html": "2.18.2",
     "vue": "3.5.43",
     "vue-router": "4.6.4"
   },
