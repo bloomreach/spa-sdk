@@ -15,7 +15,7 @@
     "@bloomreach/spa-sdk": "28.2.0",
     "lit": "^3.2.0",
     "@lit/context": "^1.1.0",
-    "sanitize-html": "2.18.0"
+    "sanitize-html": "2.18.2"
   },
   "devDependencies": {
     "@types/sanitize-html": "2.16.1",

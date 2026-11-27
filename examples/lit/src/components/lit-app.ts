@@ -70,7 +70,7 @@ export class LitApp extends LitElement {
       },
     };
 
-    if (!import.meta.env.VITE_BRXM_ENDPOINT && import.meta.env.LIT_BR_MULTI_TENANT_SUPPORT) {
+    if (!import.meta.env.VITE_BRXM_ENDPOINT && import.meta.env.VITE_BR_MULTI_TENANT_SUPPORT) {
       const endpointQueryParameter = 'endpoint';
       const { searchParams } = extractSearchParams(configuration.path!, [endpointQueryParameter].filter(Boolean));
       const endpoint = searchParams.get(endpointQueryParameter);

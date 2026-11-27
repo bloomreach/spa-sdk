@@ -77,8 +77,9 @@ export default defineNuxtConfig({
  nitro: {
    moduleSideEffects: ['reflect-metadata'],
    // Bundle domutils so Nitro does not trace a partial copy missing lib/esm/.
+   // Bundle cookie so spa-sdk keeps its 0.7.x copy instead of the hoisted 2.x one.
    externals: {
-     inline: ['domutils'],
+     inline: ['domutils', 'cookie'],
    },
  },
 
