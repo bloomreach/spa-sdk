@@ -14,4 +14,13 @@
  * limitations under the License.
  */
 
-/// <reference types="react-scripts" />
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly VITE_BRXM_ENDPOINT?: string;
+  readonly VITE_BR_MULTI_TENANT_SUPPORT?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}
