@@ -10,7 +10,7 @@
     "@bloomreach/spa-sdk": "28.2.0",
     "axios": "1.20.0",
     "cookie": "1.0.2",
-    "next": "15.5.27",
+    "next": "15.5.29",
     "react": "19.1.4",
     "react-dom": "19.1.4",
     "sanitize-html": "2.18.0",
@@ -23,7 +23,7 @@
     "@types/react": "19.1.2",
     "@types/react-dom": "19.1.2",
     "eslint": "9.39.5",
-    "eslint-config-next": "15.5.27",
+    "eslint-config-next": "15.5.29",
     "postcss": "8.5.29",
     "typescript": "5.7.3"
   },
