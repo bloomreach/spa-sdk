@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin 'daisyui' {
+  themes: false;
+}
+
+/* Colours match the values daisyUI 3 generated from the former tailwind.config.js themes. */
+@plugin 'daisyui/theme' {
+  name: 'light';
+  default: true;
+  color-scheme: light;
+  --color-base-100: hsl(0 0% 100%);
+  --color-base-200: hsl(0 0% 93%);
+  --color-base-300: hsl(0 0% 86%);
+  --color-base-content: hsl(146 0% 19%);
+  --color-primary: hsl(195 89% 54%);
+  --color-primary-content: hsl(199 35% 13%);
+  --color-secondary: hsl(50 100% 68%);
+  --color-secondary-content: hsl(48 33% 14%);
+  --color-accent: hsl(329 86% 70%);
+  --color-accent-content: hsl(332 26% 15%);
+  --color-neutral: hsl(213 40% 82%);
+  --color-neutral-content: hsl(214 7% 16%);
+  --color-info: hsl(195 89% 54%);
+  --color-info-content: hsl(199 35% 13%);
+  --color-success: hsl(155 88% 42%);
+  --color-success-content: hsl(144 34% 12%);
+  --color-warning: hsl(35 100% 50%);
+  --color-warning-content: hsl(31 57% 13%);
+  --color-error: hsl(348 87% 60%);
+  --color-error-content: hsl(358 100% 93%);
+  --radius-selector: 1.9rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'dark';
+  color-scheme: dark;
+  --color-base-100: hsl(203 100% 13%);
+  --color-base-200: hsl(203 100% 6%);
+  --color-base-300: hsl(0 0% 0%);
+  --color-base-content: hsl(0 0% 100%);
+  --color-primary: hsl(195 89% 54%);
+  --color-primary-content: hsl(199 35% 13%);
+  --color-secondary: hsl(50 100% 68%);
+  --color-secondary-content: hsl(48 33% 14%);
+  --color-accent: hsl(329 86% 70%);
+  --color-accent-content: hsl(332 26% 15%);
+  --color-neutral: hsl(213 40% 82%);
+  --color-neutral-content: hsl(214 7% 16%);
+  --color-info: hsl(195 89% 54%);
+  --color-info-content: hsl(199 35% 13%);
+  --color-success: hsl(155 88% 42%);
+  --color-success-content: hsl(144 34% 12%);
+  --color-warning: hsl(35 100% 50%);
+  --color-warning-content: hsl(31 57% 13%);
+  --color-error: hsl(348 87% 60%);
+  --color-error-content: hsl(358 100% 93%);
+  --radius-selector: 1.9rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Keep the daisyUI 3 look: roomier menu items and plain bold inline code instead of the daisyUI 5 pill. */
+.menu :where(li > a) {
+  padding: 0.5rem 1rem;
+}
+
+:root .prose :where(code):not(pre > code) {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 600;
+}

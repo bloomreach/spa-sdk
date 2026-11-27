@@ -9,7 +9,7 @@
     "sdk"
   ],
   "engines": {
-    "node": ">=20.19.0",
+    "node": ">=22.23.4",
     "pnpm": "^8.0.0"
   },
   "browserslist": [
@@ -97,7 +97,6 @@
       "js-yaml@4": "4.3.2",
       "launch-editor@2": "2.14.2",
       "lodash@4": "4.18.1",
-      "mdast-util-to-hast@13": "13.2.1",
       "minimatch@3": "3.1.5",
       "minimatch@5": "5.1.9",
       "minimatch@9": "9.0.9",
@@ -106,6 +105,7 @@
       "pbkdf2": "3.1.7",
       "picomatch@4": "4.0.7",
       "piscina@5": "5.3.2",
+      "@tailwindcss/typography>postcss-selector-parser": "6.1.6",
       "postcss@8": "8.5.29",
       "proxy-addr@2": "2.0.8",
       "rollup@4": "4.59.0",
@@ -114,6 +114,7 @@
       "sigstore@4": "4.1.1",
       "source-map-js@1": "1.2.2",
       "tar@7": "7.5.22",
+      "undici@8": "8.13.1",
       "webpack@5": "5.111.1",
       "websocket-driver": "0.7.5",
       "ws@8": "8.22.0",

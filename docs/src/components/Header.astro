@@ -2,7 +2,7 @@
 import MainMenu from './MainMenu.astro';
 import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import Search from 'astro-pagefind/components/Search';
+import PagefindConfig from 'astro-pagefind/components/PagefindConfig.astro';
 import { Icon } from 'astro-icon/components';
 
 type Props = {
@@ -26,7 +26,7 @@ const { currentPage } = Astro.props;
           currentPage={currentPage}
         />
       </div>
-      <a class="btn btn-ghost" href="/spa-sdk/docs/">
+      <a class="btn btn-ghost uppercase" href="/spa-sdk/docs/">
         <Logo size={24} />
         <h1>SDK Documentation Portal</h1>
       </a>
@@ -47,7 +47,9 @@ const { currentPage } = Astro.props;
       <Icon name="mdi:close" size={24} />
     </button>
     <div class="search mt-5">
-      <Search />
+      <PagefindConfig />
+      <pagefind-input></pagefind-input>
+      <pagefind-results></pagefind-results>
     </div>
   </form>
   <form method="dialog" class="modal-backdrop">
@@ -61,22 +63,18 @@ const { currentPage } = Astro.props;
 
   searchModalTrigger?.addEventListener('click', () => {
     searchModal?.showModal();
-    const searchInput = document.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+    const searchInput = document.querySelector<HTMLInputElement>('.search .pf-input');
     searchInput?.focus();
   });
 </script>
 
 <style is:global>
   .search {
-    --pagefind-ui-primary: hsl(var(--bc));
-    --pagefind-ui-text: hsl(var(--bc));
-    --pagefind-ui-background: hsl(var(--b1));
-    --pagefind-ui-border: hsl(var(--p));
-    --pagefind-ui-tag: hsl(var(--p));
-    --pagefind-ui-border-width: 1px;
-  }
-
-  .search .pagefind-ui__result-thumb {
-    display: none;
+    --pf-text: var(--color-base-content);
+    --pf-background: var(--color-base-100);
+    --pf-border: var(--color-primary);
+    --pf-border-focus: var(--color-primary);
+    --pf-hover: var(--color-base-200);
+    --pf-mark: var(--color-base-content);
   }
 </style>

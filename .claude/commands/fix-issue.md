@@ -132,12 +132,12 @@ If not authenticated, run `glab auth login` and guide through the prompts. **Do 
 Every SPA SDK package is TypeScript built with pnpm, so in practice every ticket needs these — but they are only *used* in Step 5. **Warn now; hard-block in Step 5.**
 
 ```bash
-command -v node && node --version   # must be v20.0.0+
+command -v node && node --version   # must be v22.23.4+
 command -v pnpm && pnpm --version
 test -d node_modules                # workspace dependencies installed
 ```
 
-- **`node` missing or below v20**: **remember this**. Note: *"Node.js v20+ not found — Step 5 cannot build or test. Install it (e.g. `nvm use 20`, `mise use node@20`) before Step 5."*
+- **`node` missing or below v22.23.4**: **remember this**. Note: *"Node.js v22.23.4+ not found — Step 5 cannot build or test. Install it (e.g. `nvm use 22`, `mise use node@22`) before Step 5."*
 - **`pnpm` missing**: **remember this**. Note: *"`pnpm` not found — Step 5 cannot build or test. Install it (e.g. `corepack enable`, `npm i -g pnpm@8`) before Step 5. Do not upgrade to a newer pnpm major than the repo uses — it can rewrite `pnpm-lock.yaml` in a different format."*
 - **`node_modules` missing**: note *"Dependencies not installed — Step 5 will run `pnpm install` first."* This is not a block.
 - **All present**: confirm *"`node` and `pnpm` found."* and continue.
@@ -190,10 +190,10 @@ Tier 1 (required):
   ✅ glab 1.x.x
 
 Tier 2 (deferred):
-  ✅ node v20.x.x
+  ✅ node v22.x.x
   ✅ pnpm 8.x.x
   [or]
-  ⚠️  node missing / < v20 — Step 5 will block until installed
+  ⚠️  node missing / < v22.23.4 — Step 5 will block until installed
   ⚠️  pnpm missing         — Step 5 will block until installed
 
 Tier 3 (optional):
@@ -607,7 +607,7 @@ Add a fresh one-sentence encouragement about the implementation being done. Vary
 
 Before running any checks, recall what was found during Step 0:
 
-- If `node` (v20+) or `pnpm` was **not found in Step 0**: **stop now**. Tell the user which one is missing and how to install it (see 0.4), and to re-run from Step 5.
+- If `node` (v22.23.4+) or `pnpm` was **not found in Step 0**: **stop now**. Tell the user which one is missing and how to install it (see 0.4), and to re-run from Step 5.
 - If `node_modules` was missing, run `pnpm install` first.
 
 ### Determine affected packages
@@ -1480,5 +1480,5 @@ Do not pre-write the encouragements; compose them fresh at runtime so they fit t
 | JIRA updates | Via Atlassian MCP (`getTransitionsForJiraIssue` → "Request Review" → status `Review`; `editJiraIssue`; `lookupJiraAccountId`) |
 | JIRA cross-references in commit body | Replace `-` with `_` in non-`$ISSUE_KEY` keys (e.g. `SPASDK-274` → `SPASDK_274`) — prevents GitLab auto-linking |
 | Slack notifications | Via Slack MCP (`slack_search_users`, `slack_send_message_draft`, `slack_send_message`) — verified in Step 0.5 (Tier 3 soft warn) |
-| Build tools | `node` v20+ and `pnpm` — warned in Step 0.4 (Tier 2); hard block in Step 5 |
+| Build tools | `node` v22.23.4+ and `pnpm` — warned in Step 0.4 (Tier 2); hard block in Step 5 |
 | `$DOCS_REQUIRED` | Set in section 1.1; if true, `docs-required` label is applied via `editJiraIssue` in Step 8 |

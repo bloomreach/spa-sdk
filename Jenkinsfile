@@ -17,7 +17,7 @@
 pipeline {
   agent {
     kubernetes {
-                    label "brxm-spa-sdk-pnpm-20-8"
+                    label "brxm-spa-sdk-pnpm-22-8"
                     defaultContainer 'pnpm'
                 }
   }

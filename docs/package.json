@@ -13,28 +13,29 @@
   "dependencies": {
     "@iconify-json/mdi": "1.2.3",
     "@tailwindcss/typography": "0.5.20",
+    "@tailwindcss/vite": "4.3.5",
     "astro-icon": "1.2.0",
-    "astro-pagefind": "1.8.6",
-    "daisyui": "3.9.4",
+    "astro-pagefind": "2.0.1",
+    "cookie": "2.0.2",
+    "daisyui": "5.8.2",
     "html-escaper": "^3.0.3",
     "react": "19.1.4",
     "react-dom": "19.1.4",
-    "tailwindcss": "3.4.19",
+    "tailwindcss": "4.3.5",
     "theme-change": "2.5.0"
   },
   "devDependencies": {
-    "@astrojs/mdx": "4.3.14",
-    "@astrojs/react": "4.4.2",
-    "@astrojs/tailwind": "6.0.2",
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/react": "7.1.9",
     "@types/html-escaper": "3.0.0",
     "@types/node": "20.17.9",
     "@types/react": "19.1.2",
     "@types/react-dom": "19.1.2",
-    "astro": "5.18.2",
+    "astro": "7.4.13",
     "pagefind": "1.5.2",
     "prettier": "3.5.3",
     "prettier-plugin-astro": "0.14.1",
-    "prettier-plugin-tailwindcss": "0.6.11"
+    "prettier-plugin-tailwindcss": "0.8.1"
   },
   "prettier": {
     "plugins": [
