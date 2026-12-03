@@ -134,6 +134,10 @@ Generally speaking for any kind of development one would:
 * You need access to the SPA SDK Jira project to manage releases
 
 #### Steps
+In [Claude Code](https://claude.com/claude-code), `/release [new-version] [Jira issue]` walks through all the steps below,
+verifies the results and asks for confirmation before every commit, push, MR, Jira change or app deletion. Run it again
+after the release MR is merged to do the post release actions.
+
 Pre release actions:
 * Check if issues mentioned in the commits since the last release have the fixVersion assigned as the version you are about to release
 * Check if all issues in the upcoming release are closed, any open issues must be moved to a different release, or the
@@ -143,6 +147,9 @@ Pre release actions:
 
 Release actions:
 * Run `pnpm bump` in the workspace root to update the versions in all package files
+  * Check that the `pnpm-lock.yaml` diff only changes the `specifier:` lines of the workspace packages. If other
+    dependencies changed, `pnpm install` re-resolved them: restore the lockfile, update only those `specifier:` lines
+    and run `pnpm ci` instead
 * Commit these version changes with `git commit -am "[your Jira issue] Bumping versions to [new version]"`
 * Create a new _annotated_ tag on the `development` branch using `git tag -a spa-sdk-[new-version]`
 * Push to `origin` with `git push --follow-tags`
