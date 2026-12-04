@@ -132,6 +132,9 @@ Generally speaking for any kind of development one would:
   The CLI is not a workspace dependency: the scripts use a globally installed `heroku` if present, otherwise they run the
   pinned version (`HEROKU_CLI_VERSION` in `scripts/heroku_cli.sh`) through `npx`
 * You need access to the SPA SDK Jira project to manage releases
+* The `/release` and `/fix-issue` Claude Code commands use the [TWG CLI](https://teamwork-graph.atlassian.com/cli/AGENTS.md)
+  (`twg`) for Jira: install it with `curl -fsSL https://teamwork-graph.atlassian.com/cli/install | bash` and check it
+  with `twg doctor`
 
 #### Steps
 In [Claude Code](https://claude.com/claude-code), `/release [new-version] [Jira issue]` walks through all the steps below,
@@ -149,7 +152,7 @@ Release actions:
 * Run `pnpm bump` in the workspace root to update the versions in all package files
   * Check that the `pnpm-lock.yaml` diff only changes the `specifier:` lines of the workspace packages. If other
     dependencies changed, `pnpm install` re-resolved them: restore the lockfile, update only those `specifier:` lines
-    and run `pnpm ci` instead
+    and run `pnpm install --frozen-lockfile` instead
 * Commit these version changes with `git commit -am "[your Jira issue] Bumping versions to [new version]"`
 * Create a new _annotated_ tag on the `development` branch using `git tag -a spa-sdk-[new-version]`
 * Push to `origin` with `git push --follow-tags`
