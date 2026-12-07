@@ -71,12 +71,15 @@ bump() {
 reconcile() {
   local range=$1 version=$2 key=${3:-} tmp
   local prev=${range%%..*}
+  # the range and key reach git and awk: allow only `<ref>..<ref>` and a SPASDK key, nothing that looks like an option
+  [[ $range =~ ^[A-Za-z0-9_./~^][A-Za-z0-9_./~^-]*\.\.[A-Za-z0-9_./~^][A-Za-z0-9_./~^-]*$ ]] || { echo "invalid range: $range" >&2; exit 1; }
+  [[ -z $key || $key =~ ^SPASDK-[0-9]+$ ]] || { echo "invalid key: $key" >&2; exit 1; }
   semver "$version"
   tmp=$(mktemp -d)
   trap "rm -rf '$tmp'" EXIT
 
   # C: keys in the commits (subjects, bodies and merged branch names); J: issues with the fixVersion
-  git log --format='%s%n%b' "$range" | grep -oE '\bSPASDK-[0-9]+\b' | sort -u >"$tmp/c" || true
+  git log --format='%s%n%b' --end-of-options "$range" | grep -oE '\bSPASDK-[0-9]+\b' | sort -u >"$tmp/c" || true
   twg jira workitem query --jql "project = SPASDK AND fixVersion = \"$version\"" \
     --fields summary,status,issuetype -n 500 -o json --output-summary none \
     | jq -r '.data.issues[] | [.key, .status.statusCategory.key, .issuetype.name, .summary] | @tsv' \
@@ -109,22 +112,23 @@ reconcile() {
     shas=$(git log --all --format=%H -E --grep="$k([^0-9]|\$)")
     if [[ -z $shas ]]; then
       where="no commits"
-    elif [[ -n $(git log -1 --format=%H "$prev" -E --grep="$k([^0-9]|\$)") ]]; then
+    elif [[ -n $(git log -1 --format=%H -E --grep="$k([^0-9]|\$)" --end-of-options "$prev") ]]; then
       where="already in $prev"
     else
       where="commits on $(git branch -r --contains "$(tail -1 <<<"$shas")" | sed 's/^ *//' | paste -sd, -)"
     fi
-    mrs=$(glab mr list --search "$k" -F json | jq -r '[.[] | "!\(.iid)"] | join(", ")')
+    # MR titles start with the issue key; descriptions may only mention it
+    mrs=$(glab mr list --search "$k" -F json | jq -r --arg k "$k" '[.[] | select(.title | test("\\b" + $k + "\\b")) | "!\(.iid)"] | join(", ")')
     printf '%s\t%s\t%s\n' "$(awk -F'\t' -v k="$k" '$1 == k' "$tmp/j")" "$where" "${mrs:+open MR $mrs}"
   done <"$tmp/j-c"
 
   echo
   echo "## Commits without a SPASDK key"
-  git log --no-merges --format='%h %s' "$range" | { grep -vE '\bSPASDK-[0-9]+\b' || true; }
+  git log --no-merges --format='%h %s' --end-of-options "$range" | { grep -vE '\bSPASDK-[0-9]+\b' || true; }
 
   echo
   echo "## Bump type signals (feat commits, breaking changes, stories)"
-  git log --format='%h %s' "$range" | { grep -E '\bfeat(\(|!|:)|BREAKING|!:' || true; }
+  git log --format='%h %s' --end-of-options "$range" | { grep -E '\bfeat(\(|!|:)|BREAKING|!:' || true; }
   awk -F'\t' '$3 == "Story" || $3 == "New Feature"' "$tmp/j"
 
   [[ ! -s $tmp/c-j && ! -s $tmp/j-c && ! -s $tmp/open ]]

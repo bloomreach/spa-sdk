@@ -9,7 +9,7 @@ set -euo pipefail
 case "${1:-}" in
   statuses)
     branch=${2:?branch}
-    [[ $branch =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "invalid branch: $branch" >&2; exit 1; }
+    [[ $branch =~ ^[A-Za-z0-9._/][A-Za-z0-9._/-]*$ ]] || { echo "invalid branch: $branch" >&2; exit 1; }
     git fetch -q origin "$branch"
     sha=$(git rev-parse "origin/$branch")
     glab api "projects/:id/repository/commits/$sha/statuses?ref=$branch" \
