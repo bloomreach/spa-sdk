@@ -120,6 +120,8 @@ export class Api {
     } as HttpHeaders;
   }
 
+  private authorizationHeader: string;
+
   private headers: HttpHeaders;
 
   private httpClient: HttpClient<PageModel>;
@@ -129,6 +131,7 @@ export class Api {
     options: ApiOptions,
     private logger?: Logger,
   ) {
+    this.authorizationHeader = options.authorizationHeader ?? DEFAULT_AUTHORIZATION_HEADER;
     this.headers = Api.getHeaders(options);
     this.httpClient = options.httpClient;
   }
@@ -154,7 +157,11 @@ export class Api {
 
   private async send(config: HttpClientConfig): Promise<PageModel> {
     this.logger?.debug('Request:', config.method, config.url);
-    this.logger?.debug('Headers:', { ...this.headers, ...config.headers });
+    const headers = { ...this.headers, ...config.headers };
+    this.logger?.debug('Headers:', {
+      ...headers,
+      ...(headers[this.authorizationHeader] && { [this.authorizationHeader]: 'Bearer ***' }),
+    });
     if (config.data) {
       this.logger?.debug('Body:', config.data);
     }

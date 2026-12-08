@@ -41,6 +41,8 @@ const BR_PREFIX = '__br__';
 const DEFAULT_CAMPAIGN_VARIANT_PARAMETER_API = `${BR_PREFIX}campaignVariant`;
 const DEFAULT_SEGMENT_IDS_PARAMETER_API = `${BR_PREFIX}segmentIds`;
 
+const MASK = '***';
+
 function onReady<T>(value: T | Promise<T>, callback: (cbValue: T) => unknown): T | Promise<T> {
   // eslint-disable-next-line no-sequences
   const wrapper = (result: T): T => (callback(result), result);
@@ -127,9 +129,24 @@ function resolveConfig(configuration: Configuration, parsed: ParsedRequest): Res
   };
 }
 
+function mask<T extends string | undefined>(value: T, secret?: string): T {
+  return (secret && value ? value.split(secret).join(MASK) : value) as T;
+}
+
+function maskConfiguration(configuration: Configuration, token?: string): Configuration {
+  const { authorizationToken, path, request } = configuration;
+
+  return {
+    ...configuration,
+    ...(authorizationToken && { authorizationToken: MASK }),
+    ...(path && { path: mask(path, token) }),
+    ...(request?.path && { request: { ...request, path: mask(request.path, token) } }),
+  };
+}
+
 function logBootInfo(logger: Logger, parsed: ParsedRequest, resolved: ResolvedConfig): void {
   const debugFields: Array<[string, string | undefined]> = [
-    ['Token', parsed.authorizationToken],
+    ['Token', parsed.authorizationToken && MASK],
     ['Server Id', parsed.serverId],
     ['Campaign Id', parsed.campaignId],
     ['Segment Id', parsed.segmentId],
@@ -141,7 +158,7 @@ function logBootInfo(logger: Logger, parsed: ParsedRequest, resolved: ResolvedCo
   logger.debug('Endpoint:', resolved.endpoint);
   logger.debug('Origin:', resolved.origin);
   logger.debug('Path:', parsed.path);
-  logger.debug('Base URL:', resolved.baseUrl);
+  logger.debug('Base URL:', mask(resolved.baseUrl, parsed.authorizationToken));
 }
 
 function bootSpa(
@@ -187,11 +204,11 @@ export function initialize(configuration: Configuration, model?: Page | PageMode
 
   const logger = runtime.getLogger();
   logger.level = configuration.debug ? Level.Debug : Level.Error;
-  logger.debug('Configuration:', configuration);
-  logger.info('Enabled token-based setup.');
-
   const parsed = parseRequest(configuration);
   const resolved = resolveConfig(configuration, parsed);
+
+  logger.debug('Configuration:', maskConfiguration(configuration, parsed.authorizationToken));
+  logger.info('Enabled token-based setup.');
   logBootInfo(logger, parsed, resolved);
 
   return onReady(bootSpa(parsed, resolved, model, logger), (page) => {

@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import { Logger } from '../logger';
 import { PageModel } from '../page';
 import { UrlBuilder } from '../url';
 import { Api } from './api';
@@ -196,6 +197,25 @@ describe('Api', () => {
             Authorization: 'Bearer token',
           },
         }),
+      );
+    });
+
+    it.each`
+      authorizationHeader | header
+      ${undefined}        | ${'Authorization'}
+      ${'X-Auth'}         | ${'X-Auth'}
+    `('should mask the $header header in the debug output', async ({ authorizationHeader, header }) => {
+      const logger = { debug: jest.fn() } as unknown as jest.Mocked<Logger>;
+      const api = new Api(
+        urlBuilder,
+        { authorizationHeader, authorizationToken: 'token', httpClient: config.httpClient },
+        logger,
+      );
+      await api.getPage(config.path);
+
+      expect(logger.debug).toHaveBeenCalledWith('Headers:', { [header]: 'Bearer ***' });
+      expect(config.httpClient).toHaveBeenCalledWith(
+        expect.objectContaining({ headers: { [header]: 'Bearer token' } }),
       );
     });
 

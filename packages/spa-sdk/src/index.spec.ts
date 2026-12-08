@@ -499,3 +499,55 @@ describe('initialize twice', () => {
     await expect(() => initializeTwice()).not.toThrow();
   });
 });
+
+describe('initialize with debug', () => {
+  const endpoint = 'http://localhost:8080/site/my-spa/resourceapi';
+  const httpClient = jest.fn(async () => ({ data: model as unknown as PageModel }));
+  let debugSpy: jest.SpyInstance;
+  let infoSpy: jest.SpyInstance;
+
+  const getLogOutput = () => JSON.stringify([...debugSpy.mock.calls, ...infoSpy.mock.calls]);
+  const authorizedRequest = expect.objectContaining({
+    headers: expect.objectContaining({ Authorization: 'Bearer secret-token' }),
+  });
+
+  beforeEach(() => {
+    httpClient.mockClear();
+    debugSpy = jest.spyOn(console, 'debug').mockImplementation(() => undefined);
+    infoSpy = jest.spyOn(console, 'info').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    destroy();
+    jest.restoreAllMocks();
+  });
+
+  it('should mask the token from the url in the debug output', async () => {
+    const page = await initialize({
+      httpClient,
+      endpoint,
+      baseUrl: '//example-domain.com',
+      path: '/?token=secret-token',
+      request: { path: '/?token=secret-token' },
+      debug: true,
+    });
+
+    expect(debugSpy).toHaveBeenCalledWith('[SPA]', '[DEBUG]', 'Token:', '***');
+    expect(getLogOutput()).not.toContain('secret-token');
+    expect(page.getUrl('/news')).toBe('//example-domain.com/news?token=secret-token');
+    expect(httpClient).toHaveBeenCalledWith(authorizedRequest);
+  });
+
+  it('should mask the token from the configuration in the debug output', async () => {
+    await initialize({
+      httpClient,
+      endpoint,
+      path: '/',
+      authorizationToken: 'secret-token',
+      debug: true,
+    });
+
+    expect(getLogOutput()).not.toContain('secret-token');
+    expect(httpClient).toHaveBeenCalledWith(authorizedRequest);
+  });
+});
