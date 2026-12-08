@@ -68,7 +68,7 @@ const configuration = computed(() => {
   const configObj = {
     path: route.fullPath,
     endpoint: config.public.NUXT_APP_BRXM_ENDPOINT,
-    debug: true,
+    debug: config.public.NUXT_APP_BR_DEBUG === 'true',
   } as Configuration;
 
   if (!config.public.NUXT_APP_BRXM_ENDPOINT && config.public.NUXT_APP_BR_MULTI_TENANT_SUPPORT) {

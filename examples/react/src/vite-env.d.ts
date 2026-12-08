@@ -19,6 +19,7 @@
 interface ImportMetaEnv {
   readonly VITE_BRXM_ENDPOINT?: string;
   readonly VITE_BR_MULTI_TENANT_SUPPORT?: string;
+  readonly VITE_BR_DEBUG?: string;
 }
 
 interface ImportMeta {

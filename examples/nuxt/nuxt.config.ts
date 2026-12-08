@@ -52,6 +52,7 @@ export default defineNuxtConfig({
    public: {
      NUXT_APP_BRXM_ENDPOINT: process.env.NUXT_APP_BRXM_ENDPOINT,
      NUXT_APP_BR_MULTI_TENANT_SUPPORT: process.env.NUXT_APP_BR_MULTI_TENANT_SUPPORT,
+    NUXT_APP_BR_DEBUG: process.env.NUXT_APP_BR_DEBUG,
    },
  },
 

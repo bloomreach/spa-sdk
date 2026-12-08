@@ -28,7 +28,7 @@ export default function App(): JSX.Element {
     path: `${location.pathname}${location.search}`,
     endpoint: import.meta.env.VITE_BRXM_ENDPOINT,
     httpClient: axios,
-    debug: true,
+    debug: import.meta.env.VITE_BR_DEBUG === 'true',
   };
 
   if (!import.meta.env.VITE_BRXM_ENDPOINT && import.meta.env.VITE_BR_MULTI_TENANT_SUPPORT) {

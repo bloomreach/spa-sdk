@@ -6,6 +6,7 @@ declare interface Env {
   [key: string]: any;
   NG_APP_BRXM_ENDPOINT?: string;
   NG_APP_BR_MULTI_TENANT_SUPPORT?: string;
+  NG_APP_BR_DEBUG?: string;
 }
 
 declare interface ImportMeta {

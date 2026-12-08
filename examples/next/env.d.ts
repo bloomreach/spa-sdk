@@ -18,5 +18,6 @@ declare namespace NodeJS {
   interface ProcessEnv {
     NEXT_APP_BRXM_ENDPOINT?: string;
     NEXT_PUBLIC_BR_MULTI_TENANT_SUPPORT?: string;
+    NEXT_PUBLIC_BR_DEBUG?: string;
   }
 }

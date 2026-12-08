@@ -54,7 +54,7 @@ export class IndexComponent implements OnInit {
     const config: any = {
       path: this.router.url,
       endpoint: import.meta.env?.NG_APP_BRXM_ENDPOINT,
-      debug: true,
+      debug: import.meta.env?.NG_APP_BR_DEBUG === 'true',
     };
 
     if (!config.endpoint && import.meta.env?.NG_APP_BR_MULTI_TENANT_SUPPORT) {
