@@ -492,7 +492,7 @@ importers:
   packages/lit-sdk:
     dependencies:
       '@bloomreach/spa-sdk':
-        specifier: 28.2.0
+        specifier: ^28.2.0
         version: link:../spa-sdk
     devDependencies:
       '@eslint/js':
