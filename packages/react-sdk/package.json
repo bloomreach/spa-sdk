@@ -129,6 +129,6 @@
     "outputName": "TEST-react-sdk.xml"
   },
   "dependencies": {
-    "@bloomreach/spa-sdk": "28.2.0"
+    "@bloomreach/spa-sdk": "^28.2.0"
   }
 }

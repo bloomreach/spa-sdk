@@ -492,7 +492,7 @@ importers:
   packages/lit-sdk:
     dependencies:
       '@bloomreach/spa-sdk':
-        specifier: 28.2.0
+        specifier: ^28.2.0
         version: link:../spa-sdk
     devDependencies:
       '@eslint/js':
@@ -535,7 +535,7 @@ importers:
   packages/ng-sdk:
     dependencies:
       '@bloomreach/spa-sdk':
-        specifier: 28.2.0
+        specifier: ^28.2.0
         version: link:../spa-sdk
       tslib:
         specifier: ^2.6.2
@@ -635,7 +635,7 @@ importers:
   packages/react-sdk:
     dependencies:
       '@bloomreach/spa-sdk':
-        specifier: 28.2.0
+        specifier: ^28.2.0
         version: link:../spa-sdk
     devDependencies:
       '@babel/core':
@@ -723,19 +723,19 @@ importers:
   packages/spa-sdk:
     dependencies:
       cookie:
-        specifier: 0.7.2
+        specifier: ^0.7.2
         version: 0.7.2
       dom-serializer:
-        specifier: 3.1.1
+        specifier: ^3.1.1
         version: 3.1.1
       domutils:
-        specifier: 4.0.2
+        specifier: ^4.0.2
         version: 4.0.2
       emittery:
-        specifier: 0.7.2
+        specifier: ^0.7.2
         version: 0.7.2
       htmlparser2:
-        specifier: 12.0.0
+        specifier: ^12.0.0
         version: 12.0.0
     devDependencies:
       '@babel/core':
@@ -826,7 +826,7 @@ importers:
   packages/vue-sdk:
     dependencies:
       '@bloomreach/spa-sdk':
-        specifier: 28.2.0
+        specifier: ^28.2.0
         version: link:../spa-sdk
     devDependencies:
       '@types/jsdom':

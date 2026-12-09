@@ -50,7 +50,7 @@
     "@lit/context": "^1.1.0"
   },
   "dependencies": {
-    "@bloomreach/spa-sdk": "28.2.0"
+    "@bloomreach/spa-sdk": "^28.2.0"
   },
   "devDependencies": {
     "@eslint/js": "9.17.0",
