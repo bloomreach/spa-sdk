@@ -19,6 +19,7 @@ import { Component, OnInit, PLATFORM_ID, inject, REQUEST } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { BrSdkModule } from '@bloomreach/ng-sdk';
 import { extractSearchParams, Page } from '@bloomreach/spa-sdk';
+import type { IncomingMessage } from 'http';
 import { Observable, filter } from 'rxjs';
 import { ParseUrlPipe } from '../../pipes/parse-url.pipe';
 import { MenuComponent } from '../../components/menu/menu.component';
@@ -79,7 +80,13 @@ export class IndexComponent implements OnInit {
     }
 
     if (this.request) {
-      config.request = this.request;
+      // server.ts provides the Express request. Pass only what the SDK needs:
+      // the raw request also carries the preview token in its url and Referer.
+      const { headers, socket } = this.request as unknown as IncomingMessage;
+      config.request = {
+        headers: { cookie: headers.cookie ?? '' },
+        connection: { remoteAddress: (headers['x-forwarded-for'] as string | undefined) ?? socket.remoteAddress },
+      };
     }
 
     return config;

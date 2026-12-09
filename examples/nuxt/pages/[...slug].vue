@@ -85,18 +85,29 @@ const configuration = computed(() => {
   return configObj;
 });
 
-const { data } = await useAsyncData(
+const { data, error } = await useAsyncData(
   `page-${route.fullPath}`,
   async (context) => {
+    // Pass only what the SDK needs: the raw request also carries the preview token in its url and Referer.
+    const req = context?.ssrContext?.event?.node?.req;
     const page = await initialize({
       ...configuration.value,
       httpClient: axios,
-      request: context?.ssrContext?.event?.node?.req,
+      request: req && {
+        headers: { cookie: req.headers.cookie ?? '' },
+        connection: { remoteAddress: (req.headers['x-forwarded-for'] as string | undefined) ?? req.socket.remoteAddress },
+      },
     });
 
     return { page: page.toJSON() };
   }
 )
+
+// Rethrow a failed page model request as a plain, handled error. The original error is not logged then:
+// it would print the request URL and the HTTP client's request config, which both carry the preview token.
+if (error.value) {
+  throw createError({ statusCode: 500, statusMessage: 'Failed to load the page model' });
+}
 
 const page = computed(() => data.value?.page);
 
