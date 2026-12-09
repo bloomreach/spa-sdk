@@ -15,4 +15,4 @@
  */
 
 export { Level } from './level';
-export { Logger } from './logger';
+export { Logger, MASK, mask, maskValues } from './logger';

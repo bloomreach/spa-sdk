@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Logger } from '../logger';
+import { Logger, maskValues } from '../logger';
 import { PageModel } from '../page';
 import { UrlBuilder } from '../url';
 import { HttpClientConfig, HttpClient, HttpHeaders, HttpRequest } from './http';
@@ -120,7 +120,7 @@ export class Api {
     } as HttpHeaders;
   }
 
-  private authorizationHeader: string;
+  private authorizationToken?: string;
 
   private headers: HttpHeaders;
 
@@ -131,7 +131,7 @@ export class Api {
     options: ApiOptions,
     private logger?: Logger,
   ) {
-    this.authorizationHeader = options.authorizationHeader ?? DEFAULT_AUTHORIZATION_HEADER;
+    this.authorizationToken = options.authorizationToken;
     this.headers = Api.getHeaders(options);
     this.httpClient = options.httpClient;
   }
@@ -157,11 +157,7 @@ export class Api {
 
   private async send(config: HttpClientConfig): Promise<PageModel> {
     this.logger?.debug('Request:', config.method, config.url);
-    const headers = { ...this.headers, ...config.headers };
-    this.logger?.debug('Headers:', {
-      ...headers,
-      ...(headers[this.authorizationHeader] && { [this.authorizationHeader]: 'Bearer ***' }),
-    });
+    this.logger?.debug('Headers:', maskValues({ ...this.headers, ...config.headers }, this.authorizationToken));
     if (config.data) {
       this.logger?.debug('Body:', config.data);
     }

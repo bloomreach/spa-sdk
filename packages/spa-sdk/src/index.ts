@@ -21,7 +21,7 @@
 
 import { SdkRuntime } from './container';
 import { Configuration } from './configuration';
-import { Level, Logger } from './logger';
+import { Level, Logger, MASK, mask, maskValues } from './logger';
 import { isPage, Page, PageModel } from './page';
 import { getCampaignVariantId } from './services/campaign';
 import { getSegmentIds } from './services/segmentation';
@@ -40,8 +40,6 @@ const DEFAULT_TTL_PARAMETER_URL = `${BTM_PREFIX}ttl`;
 const BR_PREFIX = '__br__';
 const DEFAULT_CAMPAIGN_VARIANT_PARAMETER_API = `${BR_PREFIX}campaignVariant`;
 const DEFAULT_SEGMENT_IDS_PARAMETER_API = `${BR_PREFIX}segmentIds`;
-
-const MASK = '***';
 
 function onReady<T>(value: T | Promise<T>, callback: (cbValue: T) => unknown): T | Promise<T> {
   // eslint-disable-next-line no-sequences
@@ -129,10 +127,6 @@ function resolveConfig(configuration: Configuration, parsed: ParsedRequest): Res
   };
 }
 
-function mask<T extends string | undefined>(value: T, secret?: string): T {
-  return (secret && value ? value.split(secret).join(MASK) : value) as T;
-}
-
 function maskConfiguration(configuration: Configuration, token?: string): Configuration {
   const { authorizationToken, path, request } = configuration;
 
@@ -140,7 +134,15 @@ function maskConfiguration(configuration: Configuration, token?: string): Config
     ...configuration,
     ...(authorizationToken && { authorizationToken: MASK }),
     ...(path && { path: mask(path, token) }),
-    ...(request?.path && { request: { ...request, path: mask(request.path, token) } }),
+    // Log only the request fields the SDK reads: a raw server request (e.g. Node's IncomingMessage)
+    // carries the token in other places too, such as `url` and the `Referer` header.
+    ...(request && {
+      request: {
+        ...(request.path && { path: mask(request.path, token) }),
+        ...(request.headers && { headers: maskValues(request.headers, token) }),
+        ...(request.visitor && { visitor: request.visitor }),
+      },
+    }),
   };
 }
 

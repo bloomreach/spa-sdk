@@ -46,3 +46,23 @@ export class Logger {
     this.console[level]('[SPA]', `[${level.toUpperCase()}]`, ...message);
   }
 }
+
+export const MASK = '***';
+
+/**
+ * Replaces every occurrence of the secret in a string (or in the strings of an array) with a mask.
+ */
+export function mask<T>(value: T, secret?: string): T {
+  if (Array.isArray(value)) {
+    return value.map((item) => mask(item, secret)) as T;
+  }
+
+  return (secret && typeof value === 'string' ? value.split(secret).join(MASK) : value) as T;
+}
+
+/**
+ * Masks the secret in every value of a record, e.g. HTTP headers.
+ */
+export function maskValues<T extends object>(values: T, secret?: string): T {
+  return Object.fromEntries(Object.entries(values).map(([key, value]) => [key, mask(value, secret)])) as T;
+}

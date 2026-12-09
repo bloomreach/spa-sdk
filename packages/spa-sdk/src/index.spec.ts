@@ -538,6 +538,24 @@ describe('initialize with debug', () => {
     expect(httpClient).toHaveBeenCalledWith(authorizedRequest);
   });
 
+  it('should mask the token in a raw server request in the debug output', async () => {
+    // A raw server request (e.g. Node's IncomingMessage, as passed by the Nuxt example) carries the token
+    // in its url, and in the Referer header after the editor follows a link that includes the token.
+    const request = {
+      url: '/news?token=secret-token',
+      headers: { referer: 'http://example-domain.com/?token=secret-token' },
+    } as HttpRequest;
+
+    await initialize({ httpClient, endpoint, path: '/news?token=secret-token', request, debug: true });
+
+    expect(getLogOutput()).not.toContain('secret-token');
+    expect(httpClient).toHaveBeenCalledWith(
+      expect.objectContaining({
+        headers: expect.objectContaining({ Referer: 'http://example-domain.com/?token=secret-token' }),
+      }),
+    );
+  });
+
   it('should mask the token from the configuration in the debug output', async () => {
     await initialize({
       httpClient,

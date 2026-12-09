@@ -219,6 +219,33 @@ describe('Api', () => {
       );
     });
 
+    it('should mask the token in the Referer header in the debug output', async () => {
+      const logger = { debug: jest.fn() } as unknown as jest.Mocked<Logger>;
+      const api = new Api(
+        urlBuilder,
+        {
+          authorizationToken: 'secret-token',
+          httpClient: config.httpClient,
+          request: { headers: { referer: 'https://example.com/news?token=secret-token' } },
+        },
+        logger,
+      );
+      await api.getPage(config.path);
+
+      expect(logger.debug).toHaveBeenCalledWith('Headers:', {
+        Authorization: 'Bearer ***',
+        Referer: 'https://example.com/news?token=***',
+      });
+      expect(config.httpClient).toHaveBeenCalledWith(
+        expect.objectContaining({
+          headers: {
+            Authorization: 'Bearer secret-token',
+            Referer: 'https://example.com/news?token=secret-token',
+          },
+        }),
+      );
+    });
+
     it('should include a custom server-id header', async () => {
       const api = new Api(urlBuilder, {
         serverIdHeader: 'X-Custom-Server-Id',
