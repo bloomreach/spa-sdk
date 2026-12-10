@@ -88,15 +88,10 @@ const configuration = computed(() => {
 const { data, error } = await useAsyncData(
   `page-${route.fullPath}`,
   async (context) => {
-    // Pass only what the SDK needs: the raw request also carries the preview token in its url and Referer.
-    const req = context?.ssrContext?.event?.node?.req;
     const page = await initialize({
       ...configuration.value,
       httpClient: axios,
-      request: req && {
-        headers: { cookie: req.headers.cookie ?? '' },
-        connection: { remoteAddress: (req.headers['x-forwarded-for'] as string | undefined) ?? req.socket.remoteAddress },
-      },
+      request: context?.ssrContext?.event?.node?.req,
     });
 
     return { page: page.toJSON() };
