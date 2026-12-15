@@ -68,7 +68,7 @@ const configuration = computed(() => {
   const configObj = {
     path: route.fullPath,
     endpoint: config.public.NUXT_APP_BRXM_ENDPOINT,
-    debug: true,
+    debug: config.public.NUXT_APP_BR_DEBUG === 'true',
   } as Configuration;
 
   if (!config.public.NUXT_APP_BRXM_ENDPOINT && config.public.NUXT_APP_BR_MULTI_TENANT_SUPPORT) {
@@ -85,7 +85,7 @@ const configuration = computed(() => {
   return configObj;
 });
 
-const { data } = await useAsyncData(
+const { data, error } = await useAsyncData(
   `page-${route.fullPath}`,
   async (context) => {
     const page = await initialize({
@@ -97,6 +97,12 @@ const { data } = await useAsyncData(
     return { page: page.toJSON() };
   }
 )
+
+// Rethrow a failed page model request as a plain, handled error. The original error is not logged then:
+// it would print the request URL and the HTTP client's request config, which both carry the preview token.
+if (error.value) {
+  throw createError({ statusCode: 500, statusMessage: 'Failed to load the page model' });
+}
 
 const page = computed(() => data.value?.page);
 

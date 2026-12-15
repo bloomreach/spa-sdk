@@ -25,6 +25,7 @@ export default function RootLayout({children}: { children: ReactNode }) {
       <meta charSet="utf-8"/>
       <meta name="description" content="Example Next.js SPA for Bloomreach Content"/>
       <meta name="viewport" content="width=device-width, initial-scale=1"/>
+      <meta name="referrer" content="no-referrer"/>
 
       <link rel="icon" type="image/svg+xml" href="/bloomreach-logo-icon.svg"/>
       <link

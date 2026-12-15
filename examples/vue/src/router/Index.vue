@@ -64,7 +64,7 @@ const configuration = computed<Configuration>(() => {
     path: route.fullPath,
     endpoint: import.meta.env.VITE_BRXM_ENDPOINT,
     httpClient: axios,
-    debug: true,
+    debug: import.meta.env.VITE_BR_DEBUG === 'true',
   };
 
   if (!import.meta.env.VITE_BRXM_ENDPOINT && import.meta.env.VITE_BR_MULTI_TENANT_SUPPORT) {
