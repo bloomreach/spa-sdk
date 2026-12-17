@@ -71,7 +71,7 @@ const configuration = computed(() => {
     debug: config.public.NUXT_APP_BR_DEBUG === 'true',
   } as Configuration;
 
-  if (!config.public.NUXT_APP_BRXM_ENDPOINT && config.public.NUXT_APP_BR_MULTI_TENANT_SUPPORT) {
+  if (!config.public.NUXT_APP_BRXM_ENDPOINT && config.public.NUXT_APP_BR_MULTI_TENANT_SUPPORT === 'true') {
     const endpointQueryParameter = 'endpoint';
     const { searchParams } = extractSearchParams(configObj.path!, [endpointQueryParameter].filter(Boolean));
 
