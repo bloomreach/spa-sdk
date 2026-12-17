@@ -57,7 +57,11 @@ export class IndexComponent implements OnInit {
       debug: import.meta.env?.NG_APP_BR_DEBUG === 'true',
     };
 
-    if (!config.endpoint && import.meta.env?.NG_APP_BR_MULTI_TENANT_SUPPORT) {
+    if (this.request) {
+      config.request = this.request;
+    }
+
+    if (!config.endpoint && import.meta.env?.NG_APP_BR_MULTI_TENANT_SUPPORT === 'true') {
       const endpointQueryParameter = 'endpoint';
       const { searchParams } = extractSearchParams(config.path!, [endpointQueryParameter].filter(Boolean));
       const endpointValue = searchParams.get(endpointQueryParameter);
@@ -71,15 +75,13 @@ export class IndexComponent implements OnInit {
           baseUrl: `?${endpointQueryParameter}=${endpointValue}`,
         };
       }
-
-      throw new Error(
-        'Endpoint is missing. Please provide an endpoint via query parameter "?endpoint=..."'
-        + 'or configure NG_APP_BRXM_ENDPOINT in the environment variables.',
-      );
     }
 
-    if (this.request) {
-      config.request = this.request;
+    if (!config.endpoint) {
+      throw new Error(
+        'Endpoint is missing. Configure NG_APP_BRXM_ENDPOINT, or set NG_APP_BR_MULTI_TENANT_SUPPORT=true '
+        + 'and pass the endpoint via the "?endpoint=..." query parameter.',
+      );
     }
 
     return config;
