@@ -67,7 +67,7 @@ const configuration = computed<Configuration>(() => {
     debug: import.meta.env.VITE_BR_DEBUG === 'true',
   };
 
-  if (!import.meta.env.VITE_BRXM_ENDPOINT && import.meta.env.VITE_BR_MULTI_TENANT_SUPPORT) {
+  if (!import.meta.env.VITE_BRXM_ENDPOINT && import.meta.env.VITE_BR_MULTI_TENANT_SUPPORT === 'true') {
     const endpointQueryParameter = 'endpoint';
     const { searchParams } = extractSearchParams(config.path!, [endpointQueryParameter].filter(Boolean));
 

@@ -49,6 +49,12 @@ export default defineNuxtConfig({
     },
   },
 
+  // The preview token is in the URL. Nuxt injects its scripts and styles before the referrer meta tag,
+  // so the response header is needed to keep the token out of the Referer of the first requests.
+  routeRules: {
+    '/**': { headers: { 'Referrer-Policy': 'no-referrer' } },
+  },
+
   runtimeConfig: {
     public: {
       NUXT_APP_BRXM_ENDPOINT: process.env.NUXT_APP_BRXM_ENDPOINT,
