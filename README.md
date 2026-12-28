@@ -106,7 +106,7 @@ The root workspace commands are straightforward and are listed in the
 
 #### Branches
 
-There is the `main` branch which is protected and requires MR's to recieve
+There is the `main` branch which is protected and requires MR's to receive
 changes, it should only contain those changes/commits that are actually in a
 released version of the SPA SDKs.
 
@@ -134,8 +134,8 @@ Pre release actions:
 * Check if issues mentioned in the commits since the last release have the fixVersion assigned as the version you are about to release
 * Check if all issues in the upcoming release are closed, any open issues must be moved to a different release, or the
     release must be postponed
-* Check out the `development` branch and make sure your local branch its up to date and the pipeline for `development` is green
-* Make sure that running `pnpm run typedoc` can be done succesfully
+* Check out the `development` branch and make sure your local branch is up to date and the pipeline for `development` is green
+* Make sure that running `pnpm run typedoc` can be done successfully
 
 Release actions:
 * Run `pnpm bump` in the workspace root to update the versions in all package files

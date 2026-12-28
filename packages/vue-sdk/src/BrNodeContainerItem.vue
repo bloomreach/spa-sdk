@@ -55,7 +55,7 @@ function shallowClone(value: ContainerItem): ContainerItem {
 }
 
 // Need to create a new object on every change of container item internals
-// or the unref`ed object reference in the template wont change and the 'component' props
+// or the unref`ed object reference in the template won't change and the 'component' props
 // will not trigger updates in child components
 // https://vuejs.org/guide/essentials/reactivity-fundamentals.html#ref-unwrapping-in-templates
 // https://vuejs.org/api/reactivity-utilities.html#unref
