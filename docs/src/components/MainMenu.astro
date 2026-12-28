@@ -19,13 +19,13 @@ const links = [
 ];
 ---
 
-<ul class:list={['menu', className, 'z-10']} }>
+<ul class:list={['menu', className ?? 'w-full', 'z-10']}>
   {
     links.map((child) => {
       const url = Astro.site?.pathname + child.link;
       return (
         <li class="nav-link">
-          <a href={url} class={currentPageMatch.endsWith(child.link) ? 'active' : null}>
+          <a href={url} class={currentPageMatch.endsWith(child.link) ? 'menu-active' : null}>
             {child.text}
           </a>
         </li>

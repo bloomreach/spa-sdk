@@ -22,7 +22,7 @@
           <nav class="navbar navbar-expand-sm navbar-dark sticky-top bg-dark" role="navigation">
             <div class="container">
               <router-link :to="page.getUrl('/')" class="navbar-brand">
-                {{ page.getTitle() || 'brXM + Vue.js = ♥' }}
+                {{ page.getTitle() || 'Bloomreach Content + Vue.js = ♥' }}
               </router-link>
               <div class="collapse navbar-collapse">
                 <br-component component="menu"/>
@@ -64,10 +64,10 @@ const configuration = computed<Configuration>(() => {
     path: route.fullPath,
     endpoint: import.meta.env.VITE_BRXM_ENDPOINT,
     httpClient: axios,
-    debug: true,
+    debug: import.meta.env.VITE_BR_DEBUG === 'true',
   };
 
-  if (!import.meta.env.VITE_BRXM_ENDPOINT && import.meta.env.VITE_BR_MULTI_TENANT_SUPPORT) {
+  if (!import.meta.env.VITE_BRXM_ENDPOINT && import.meta.env.VITE_BR_MULTI_TENANT_SUPPORT === 'true') {
     const endpointQueryParameter = 'endpoint';
     const { searchParams } = extractSearchParams(config.path!, [endpointQueryParameter].filter(Boolean));
 

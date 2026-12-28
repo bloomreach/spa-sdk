@@ -34,7 +34,7 @@ export interface CmsUpdateEvent {
 /**
  * SPA page rendered event.
  */
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface PageReadyEvent {}
 
 export interface CmsEvents {

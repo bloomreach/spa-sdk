@@ -79,7 +79,7 @@ const TableOfContents: FC<{ headings: MarkdownHeading[]; }> = ({
 								<li key={heading.slug}>
 									<a href={`#${heading.slug}`}
 										onClick={onLinkClick}
-										className={`${currentID === heading.slug ? 'active' : ''}`.trim()}>
+										className={`${currentID === heading.slug ? 'menu-active' : ''}`.trim()}>
 										{unescape(heading.text)}
 									</a>
 								</li>

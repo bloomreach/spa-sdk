@@ -45,7 +45,7 @@ const BrxAppClient = ({configuration, page}: Props) => {
           <nav className="navbar navbar-expand-sm navbar-dark sticky-top bg-dark" role="navigation">
             <div className="container">
               <Link className="navbar-brand" href={contextPage.getUrl('/')}>
-                {contextPage.getTitle() || 'brXM + Next.js = ♥️'}
+                {contextPage.getTitle() || 'Bloomreach Content + Next.js = ♥️'}
               </Link>
               <div className="collapse navbar-collapse">
                 <BrComponent path="menu" page={contextPage} mapping={pageMapping} component={component}>

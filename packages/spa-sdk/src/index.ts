@@ -21,7 +21,7 @@
 
 import { SdkRuntime } from './container';
 import { Configuration } from './configuration';
-import { Level, Logger } from './logger';
+import { Level, Logger, MASK, mask, maskValues } from './logger';
 import { isPage, Page, PageModel } from './page';
 import { getCampaignVariantId } from './services/campaign';
 import { getSegmentIds } from './services/segmentation';
@@ -127,9 +127,28 @@ function resolveConfig(configuration: Configuration, parsed: ParsedRequest): Res
   };
 }
 
+function maskConfiguration(configuration: Configuration, token?: string): Configuration {
+  const { authorizationToken, path, request } = configuration;
+
+  return {
+    ...configuration,
+    ...(authorizationToken && { authorizationToken: MASK }),
+    ...(path && { path: mask(path, token) }),
+    // Log only the request fields the SDK reads: a raw server request (e.g. Node's IncomingMessage)
+    // carries the token in other places too, such as `url` and the `Referer` header.
+    ...(request && {
+      request: {
+        ...(request.path && { path: mask(request.path, token) }),
+        ...(request.headers && { headers: maskValues(request.headers, token) }),
+        ...(request.visitor && { visitor: request.visitor }),
+      },
+    }),
+  };
+}
+
 function logBootInfo(logger: Logger, parsed: ParsedRequest, resolved: ResolvedConfig): void {
   const debugFields: Array<[string, string | undefined]> = [
-    ['Token', parsed.authorizationToken],
+    ['Token', parsed.authorizationToken && MASK],
     ['Server Id', parsed.serverId],
     ['Campaign Id', parsed.campaignId],
     ['Segment Id', parsed.segmentId],
@@ -141,7 +160,7 @@ function logBootInfo(logger: Logger, parsed: ParsedRequest, resolved: ResolvedCo
   logger.debug('Endpoint:', resolved.endpoint);
   logger.debug('Origin:', resolved.origin);
   logger.debug('Path:', parsed.path);
-  logger.debug('Base URL:', resolved.baseUrl);
+  logger.debug('Base URL:', mask(resolved.baseUrl, parsed.authorizationToken));
 }
 
 function bootSpa(
@@ -187,11 +206,11 @@ export function initialize(configuration: Configuration, model?: Page | PageMode
 
   const logger = runtime.getLogger();
   logger.level = configuration.debug ? Level.Debug : Level.Error;
-  logger.debug('Configuration:', configuration);
-  logger.info('Enabled token-based setup.');
-
   const parsed = parseRequest(configuration);
   const resolved = resolveConfig(configuration, parsed);
+
+  logger.debug('Configuration:', maskConfiguration(configuration, parsed.authorizationToken));
+  logger.info('Enabled token-based setup.');
   logBootInfo(logger, parsed, resolved);
 
   return onReady(bootSpa(parsed, resolved, model, logger), (page) => {

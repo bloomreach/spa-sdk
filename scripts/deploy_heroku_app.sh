@@ -2,6 +2,8 @@
 
 set -e
 
+source "$(dirname "${BASH_SOURCE[0]}")/heroku_cli.sh"
+
 HEROKU_TEAM="bloomreach"
 APP_TYPE=$2;
 APP_FRAMEWORK=$3;
@@ -67,7 +69,7 @@ heroku config:set --app=$NAME NPM_CONFIG_PRODUCTION=false \
 # Set project specific config options
 if [[ $APP_FRAMEWORK = "ng" ]]
 then
-  heroku config:set --app=$NAME EXAMPLE_NAME="angular" NG_APP_BR_MULTI_TENANT_SUPPORT=true
+  heroku config:set --app=$NAME EXAMPLE_NAME="angular" NG_APP_BR_MULTI_TENANT_SUPPORT=true NG_APP_BR_DEBUG=true
 fi
 
 if [[ $APP_TYPE = "ssr" ]] && [[ $APP_FRAMEWORK = "ng" ]]
@@ -77,22 +79,22 @@ fi
 
 if [[ $APP_TYPE = "csr" ]] && [[ $APP_FRAMEWORK = "react" ]]
 then
-  heroku config:set --app=$NAME EXAMPLE_NAME="react" REACT_APP_BR_MULTI_TENANT_SUPPORT=true
+  heroku config:set --app=$NAME EXAMPLE_NAME="react" VITE_BR_MULTI_TENANT_SUPPORT=true VITE_BR_DEBUG=true
 fi
 
 if [[ $APP_TYPE = "ssr" ]] && [[ $APP_FRAMEWORK = "react" ]]
 then
-  heroku config:set --app=$NAME EXAMPLE_NAME="next" NEXT_PUBLIC_BR_MULTI_TENANT_SUPPORT=true
+  heroku config:set --app=$NAME EXAMPLE_NAME="next" NEXT_PUBLIC_BR_MULTI_TENANT_SUPPORT=true NEXT_PUBLIC_BR_DEBUG=true
 fi
 
 if [[ $APP_TYPE = "csr" ]] && [[ $APP_FRAMEWORK = "vue" ]]
 then
-  heroku config:set --app=$NAME EXAMPLE_NAME="vue" VITE_BR_MULTI_TENANT_SUPPORT=true
+  heroku config:set --app=$NAME EXAMPLE_NAME="vue" VITE_BR_MULTI_TENANT_SUPPORT=true VITE_BR_DEBUG=true
 fi
 
 if [[ $APP_TYPE = "ssr" ]] && [[ $APP_FRAMEWORK = "vue" ]]
 then
-  heroku config:set --app=$NAME EXAMPLE_NAME="nuxt" NUXT_APP_BR_MULTI_TENANT_SUPPORT=true HOST=0.0.0.0
+  heroku config:set --app=$NAME EXAMPLE_NAME="nuxt" NUXT_APP_BR_MULTI_TENANT_SUPPORT=true NUXT_APP_BR_DEBUG=true HOST=0.0.0.0
 fi
 
 if [[ $APP_TYPE = "csr" ]] && [[ $APP_FRAMEWORK = "lit" ]]

@@ -19,68 +19,77 @@ const ARG_PORT = '--port';
 const port = process.argv.find((arg) => arg.startsWith(`${ARG_PORT}=`));
 
 export default defineNuxtConfig({
- devtools: { enabled: true },
+  devtools: { enabled: true },
 
- app: {
-   head: {
-     title: 'brXM + Nuxt = ♥️',
-     meta: [
-       { charset: 'utf-8' },
-       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-       {
-         name: 'description',
-         content: process.env.npm_package_description || '',
-       },
-     ],
-     link: [
-       {
-         rel: 'icon',
-         type: 'image/svg+xml',
-         href: '/bloomreach-logo-icon.svg',
-       },
-       {
-         rel: 'stylesheet',
-         href: 'https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css',
-         integrity: 'sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk',
-         crossorigin: 'anonymous',
-       },
-     ],
-   },
- },
+  app: {
+    head: {
+      title: 'Bloomreach Content + Nuxt = ♥️',
+      meta: [
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'referrer', content: 'no-referrer' },
+        {
+          name: 'description',
+          content: process.env.npm_package_description || '',
+        },
+      ],
+      link: [
+        {
+          rel: 'icon',
+          type: 'image/svg+xml',
+          href: '/bloomreach-logo-icon.svg',
+        },
+        {
+          rel: 'stylesheet',
+          href: 'https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css',
+          integrity: 'sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk',
+          crossorigin: 'anonymous',
+        },
+      ],
+    },
+  },
 
- runtimeConfig: {
-   public: {
-     NUXT_APP_BRXM_ENDPOINT: process.env.NUXT_APP_BRXM_ENDPOINT,
-     NUXT_APP_BR_MULTI_TENANT_SUPPORT: process.env.NUXT_APP_BR_MULTI_TENANT_SUPPORT,
-   },
- },
+  // The preview token is in the URL. Nuxt injects its scripts and styles before the referrer meta tag,
+  // so the response header is needed to keep the token out of the Referer of the first requests.
+  routeRules: {
+    '/**': { headers: { 'Referrer-Policy': 'no-referrer' } },
+  },
 
- devServer: {
-   port: (port && Number(port.substring(ARG_PORT.length + 1))) || 3007,
- },
+  runtimeConfig: {
+    public: {
+      NUXT_APP_BRXM_ENDPOINT: process.env.NUXT_APP_BRXM_ENDPOINT,
+      NUXT_APP_BR_MULTI_TENANT_SUPPORT: process.env.NUXT_APP_BR_MULTI_TENANT_SUPPORT,
+      NUXT_APP_BR_DEBUG: process.env.NUXT_APP_BR_DEBUG,
+    },
+  },
 
- devServerHandlers: [],
+  devServer: {
+    port: (port && Number(port.substring(ARG_PORT.length + 1))) || 3007,
+  },
 
- typescript: {
-   typeCheck: false,
- },
+  devServerHandlers: [],
 
- telemetry: false,
+  typescript: {
+    typeCheck: false,
+  },
 
- build: {
-   transpile: [
-     ({ isServer }: any) => (isServer ? 'server' : 'client'),
-     ...(process.env.NODE_ENV === 'production' ? ['emittery'] : [])
-   ]
- },
+  telemetry: false,
 
- nitro: {
-   moduleSideEffects: ['reflect-metadata'],
-   // Bundle domutils so Nitro does not trace a partial copy missing lib/esm/.
-   externals: {
-     inline: ['domutils'],
-   },
- },
+  build: {
+    transpile: [
+      ({ isServer }: any) => (isServer ? 'server' : 'client'),
+      ...(process.env.NODE_ENV === 'production' ? ['emittery'] : [])
+    ]
+  },
 
- compatibilityDate: '2025-02-05'
+  nitro: {
+    moduleSideEffects: ['reflect-metadata'],
+    // Bundle domutils so Nitro does not trace a partial copy missing lib/esm/.
+    // Bundle cookie so spa-sdk keeps its 0.7.x copy instead of the hoisted 2.x one.
+    externals: {
+      inline: ['domutils', 'cookie'],
+    },
+  },
+
+  compatibilityDate: '2025-02-05'
 })

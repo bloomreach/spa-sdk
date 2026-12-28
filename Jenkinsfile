@@ -17,7 +17,7 @@
 pipeline {
   agent {
     kubernetes {
-                    label "brxm-spa-sdk-pnpm-20-8"
+                    label "brxm-spa-sdk-pnpm-22-8"
                     defaultContainer 'pnpm'
                 }
   }
@@ -132,7 +132,7 @@ pipeline {
       stages {
         stage('Fetch tags') {
           steps {
-            sshagent (credentials: ['a9511950-0b5d-4727-aa82-a0d7f205b1f4']) {
+            sshagent (credentials: ['gitlab-jenkins-deploy-spa-sdk']) {
               sh 'git fetch --tags'
             }
           }
@@ -161,6 +161,13 @@ pipeline {
           }
 
           stages {
+            stage('Install Heroku CLI') {
+              steps {
+                // The heroku CLI is not a workspace dependency; scripts/heroku_cli.sh runs the pinned version through npx.
+                // Populate the npx cache once, via pnpm like the deploy cells, so they don't install it concurrently
+                sh 'pnpm exec bash -c "source scripts/heroku_cli.sh && heroku --version"'
+              }
+            }
             stage('Deploy apps') {
               matrix {
                 axes {

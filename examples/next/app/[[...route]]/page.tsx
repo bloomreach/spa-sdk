@@ -36,10 +36,10 @@ export default async function Page() {
   let configuration = {
     path: `${pathname}?${searchParams}`,
     endpoint: process.env.NEXT_APP_BRXM_ENDPOINT,
-    debug: true,
+    debug: process.env.NEXT_PUBLIC_BR_DEBUG === 'true',
   } as Configuration;
 
-  if (!process.env.NEXT_APP_BRXM_ENDPOINT && process.env.NEXT_PUBLIC_BR_MULTI_TENANT_SUPPORT) {
+  if (!process.env.NEXT_APP_BRXM_ENDPOINT && process.env.NEXT_PUBLIC_BR_MULTI_TENANT_SUPPORT === 'true') {
     const endpointQueryParameter = 'endpoint';
     const { searchParams: extractedParams } = extractSearchParams(configuration.path!, [endpointQueryParameter].filter(Boolean));
 

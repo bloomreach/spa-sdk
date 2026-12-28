@@ -1,50 +1,42 @@
 {
   "name": "@bloomreach/example-react",
-  "description": "Example React SPA for Bloomreach Experience",
-  "version": "28.2.0",
+  "description": "Example React SPA for Bloomreach Content",
+  "version": "28.3.0",
   "private": true,
   "dependencies": {
-    "@bloomreach/react-sdk": "28.2.0",
-    "@bloomreach/spa-sdk": "28.2.0",
-    "axios": "1.20.0",
+    "@bloomreach/react-sdk": "28.3.0",
+    "@bloomreach/spa-sdk": "28.3.0",
+    "axios": "1.21.1",
     "react": "19.1.4",
     "react-dom": "19.1.4",
-    "react-router-dom": "7.18.4",
-    "sanitize-html": "2.18.0"
+    "react-router-dom": "7.18.7",
+    "sanitize-html": "2.18.2"
   },
   "scripts": {
-    "build": "cross-env GENERATE_SOURCEMAP=false SKIP_PREFLIGHT_CHECK=true react-scripts build",
-    "lint": "eslint --ext js,ts,tsx src",
-    "start": "serve build -sn -p 3002",
-    "dev": "cross-env BROWSER=NONE PORT=3002 GENERATE_SOURCEMAP=false SKIP_PREFLIGHT_CHECK=true react-scripts start"
-  },
-  "eslintConfig": {
-    "extends": "@bloomreach/eslint-config-react"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "build": "tsc && vite build",
+    "lint": "eslint src",
+    "start": "serve dist -sn -p 3002",
+    "dev": "vite --port 3002"
   },
   "devDependencies": {
-    "@babel/plugin-transform-private-property-in-object": "7.25.9",
-    "@bloomreach/eslint-config-react": "1.2.0",
+    "@bloomreach/eslint-config-react": "1.3.0",
+    "@eslint/eslintrc": "3.3.7",
     "@types/react": "19.1.2",
     "@types/react-dom": "19.1.2",
     "@types/sanitize-html": "2.16.1",
-    "@typescript-eslint/eslint-plugin": "5.49.0",
-    "cross-env": "7.0.3",
-    "eslint": "7.32.0",
+    "@typescript-eslint/eslint-plugin": "8.53.0",
+    "@typescript-eslint/parser": "8.53.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "eslint": "9.39.5",
     "eslint-import-resolver-typescript": "3.5.5",
-    "react-scripts": "5.0.1",
+    "eslint-plugin-import": "2.31.0",
+    "eslint-plugin-import-newlines": "1.4.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "5.2.0",
     "serve": "14.2.6",
-    "typescript": "4.1.6"
+    "typescript": "5.9.3",
+    "vite": "6.4.5",
+    "vite-plugin-node-polyfills": "0.28.0"
   }
 }

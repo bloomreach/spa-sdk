@@ -70,7 +70,7 @@ export class LitApp extends LitElement {
       },
     };
 
-    if (!import.meta.env.VITE_BRXM_ENDPOINT && import.meta.env.LIT_BR_MULTI_TENANT_SUPPORT) {
+    if (!import.meta.env.VITE_BRXM_ENDPOINT && import.meta.env.VITE_BR_MULTI_TENANT_SUPPORT === 'true') {
       const endpointQueryParameter = 'endpoint';
       const { searchParams } = extractSearchParams(configuration.path!, [endpointQueryParameter].filter(Boolean));
       const endpoint = searchParams.get(endpointQueryParameter);
@@ -98,7 +98,7 @@ export class LitApp extends LitElement {
                 class="navbar-brand"
                 @click=${handleInternalLinkClick}
               >
-                ${this._page?.getTitle() || 'brXM + Lit = \u2764\uFE0F'}
+                ${this._page?.getTitle() || 'Bloomreach Content + Lit = \u2764\uFE0F'}
               </a>
               <div class="collapse navbar-collapse">
                 <lit-menu></lit-menu>

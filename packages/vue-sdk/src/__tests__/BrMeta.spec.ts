@@ -19,7 +19,7 @@ import type { MetaCollection } from '@bloomreach/spa-sdk';
 import { shallowMount } from '@vue/test-utils';
 import type { Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { nextTick } from 'vue';
+import { nextTick, ref } from 'vue';
 import { page$ } from '../providerKeys';
 
 describe('BrMeta', () => {
@@ -69,18 +69,20 @@ describe('BrMeta', () => {
     });
   });
 
-  it('synchronizes after rendering and clearing metadata', async () => {
+  it('synchronizes the raw page after rendering and clearing metadata', async () => {
     const clear = vi.fn();
     const page = { sync: vi.fn() };
     meta.render.mockReturnValueOnce(clear);
     const wrapper = shallowMount(BrMeta, {
       props: { meta },
-      global: { provide: { [page$ as symbol]: { value: page } } },
+      global: { provide: { [page$ as symbol]: ref(page) } },
     });
     await nextTick();
     wrapper.unmount();
 
     expect(page.sync).toHaveBeenCalledTimes(2);
+    // Called on the reactive proxy, the SDK event bus throws (SPASDK-293).
+    page.sync.mock.contexts.forEach((context) => expect(context).toBe(page));
   });
 
   describe('updated', () => {

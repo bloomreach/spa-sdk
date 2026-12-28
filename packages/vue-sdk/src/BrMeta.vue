@@ -22,13 +22,15 @@
 
 <script setup lang="ts">
 import type { MetaCollection } from '@bloomreach/spa-sdk';
-import { getCurrentInstance, inject, onBeforeUnmount, onBeforeUpdate, onMounted, onUpdated, ref, toRef, watch } from 'vue';
+import { getCurrentInstance, inject, onBeforeUnmount, onBeforeUpdate, onMounted, onUpdated, ref, toRaw, toRef, watch } from 'vue';
 import { page$ } from '@/providerKeys';
 
 const props = defineProps<{ meta?: MetaCollection }>();
 const meta = toRef(() => props.meta);
 let clear: ReturnType<MetaCollection['render']> | undefined;
 const page = inject(page$, undefined);
+// The page is a reactive proxy; its event bus only works on the raw instance.
+const sync = () => toRaw(page?.value)?.sync();
 
 const head = ref<HTMLSpanElement>();
 const tail = ref<HTMLSpanElement>();
@@ -39,14 +41,14 @@ const injectMeta = () => {
   }
 
   clear = meta.value?.render(head.value.nextSibling, tail.value);
-  if (clear) page?.value?.sync();
+  if (clear) sync();
 };
 
 const clearMeta = () => {
   if (!clear) return;
   clear();
   clear = undefined;
-  page?.value?.sync();
+  sync();
 };
 
 watch(meta, () => getCurrentInstance()?.proxy?.$forceUpdate(), { deep: false });

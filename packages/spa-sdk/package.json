@@ -1,6 +1,6 @@
 {
   "name": "@bloomreach/spa-sdk",
-  "version": "28.2.0",
+  "version": "28.3.0",
   "description": "Bloomreach SPA SDK",
   "keywords": [
     "bloomreach",
@@ -33,7 +33,7 @@
     "build": "rollup -c rollup.config.js",
     "dev": "rollup -c rollup.config.js --watch",
     "typedoc": "typedoc --tsconfig tsconfig.typedoc.json",
-    "lint": "eslint --ext js,ts src",
+    "lint": "eslint src",
     "test": "jest"
   },
   "browserslist": [
@@ -56,16 +56,20 @@
     "@babel/plugin-transform-object-assign": "7.14.5",
     "@babel/polyfill": "7.12.1",
     "@babel/preset-env": "7.29.7",
-    "@bloomreach/eslint-config-base": "1.1.0",
+    "@bloomreach/eslint-config-base": "1.2.0",
+    "@eslint/eslintrc": "3.3.7",
     "@rollup/plugin-babel": "5.3.0",
     "@rollup/plugin-terser": "1.0.0",
     "@types/cookie": "0.4.1",
     "@types/jest": "30.0.0",
     "@types/node": "16.18.11",
-    "@typescript-eslint/eslint-plugin": "5.49.0",
+    "@typescript-eslint/eslint-plugin": "8.53.0",
+    "@typescript-eslint/parser": "8.53.0",
     "babel-jest": "30.4.1",
     "babel-plugin-transform-async-to-promises": "0.8.18",
-    "eslint": "7.32.0",
+    "eslint": "9.39.5",
+    "eslint-plugin-import": "2.31.0",
+    "eslint-plugin-import-newlines": "1.4.0",
     "jest": "30.4.2",
     "jest-environment-jsdom": "30.4.1",
     "jest-junit": "17.0.0",
@@ -77,12 +81,6 @@
     "tslib": "2.6.2",
     "typedoc": "0.22.18",
     "typedoc-plugin-missing-exports": "1.0.0",
-    "typescript": "4.5.5"
-  },
-  "eslintConfig": {
-    "extends": "@bloomreach/eslint-config-base",
-    "rules": {
-      "import/no-cycle": "off"
-    }
+    "typescript": "4.9.5"
   }
 }

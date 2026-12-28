@@ -2,10 +2,54 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
-#### ["28.2.0"](https://github.com/bloomreach/spa-sdk/compare/spa-sdk-28.1.0..."28.2.0")
+#### ["28.3.0"](https://github.com/bloomreach/spa-sdk/compare/spa-sdk-28.2.0..."28.3.0")
+
+- SPASDK-293 Vue SDK: fix page.sync() console errors in preview, plus example fixes from SPASDK-286 QA [`#273`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/273)
+- SPASDK-292 Angular SSR example: pass the server request to the SDK in multi-tenant mode [`#272`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/272)
+- SPASDK-286 Mask preview token in SDK debug output + document preview host hardening [`#271`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/271)
+- SPASDK-291 Remove CodeRabbit from the fix-issue Claude Code command [`#270`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/270)
+- SPASDK-288 Add a /release Claude Code command; move /release and /fix-issue to TWG and harden their allowed-tools [`#268`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/268)
+- SPASDK-285 Resolve advisories published after the first audit round [`#269`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/269)
+- SPASDK-285 Resolve remaining dependency audit advisories (simple-git critical via nuxt) across the monorepo [`#267`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/267)
+- SPASDK-281 docs: upgrade Astro 5 → 7 with Tailwind 4 and daisyUI 5 (clears critical astro advisory) [`#266`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/266)
+- SPASDK-282 React examples: migrate examples/react from Create React App to Vite, bump next to 15.5.29 and vite to 6.4.5 [`#265`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/265)
+- SPASDK-283 chore: migrate remaining workspaces to eslint 9 flat config [`#264`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/264)
+- SPASDK-280 Rename brXM to Bloomreach Content in example apps [`#263`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/263)
+- SPASDK-284 Remove the heroku CLI from root devDependencies [`#260`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/260)
+- SPASDK-287 Use the spa-sdk deploy key to fetch tags in the release stage [`#262`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/262)
+- SPASDK-293 fix: treat MULTI_TENANT_SUPPORT=false as disabled in the examples [`#SPASDK-293`](https://bloomreach.atlassian.net/browse/SPASDK-293)
+- SPASDK-293 fix: send Referrer-Policy header from the Nuxt and Next examples [`#SPASDK-293`](https://bloomreach.atlassian.net/browse/SPASDK-293)
+- SPASDK-293 fix: sync the raw page from BrMeta to stop preview console errors [`#SPASDK-293`](https://bloomreach.atlassian.net/browse/SPASDK-293)
+- SPASDK-292 fix: pass the server request to the SDK in multi-tenant SSR mode [`#SPASDK-292`](https://bloomreach.atlassian.net/browse/SPASDK-292)
+- SPASDK-286 fix: address MR review comments (round 3) [`#SPASDK-286`](https://bloomreach.atlassian.net/browse/SPASDK-286)
+- SPASDK-286 fix: address MR review comments (round 2) [`#SPASDK-286`](https://bloomreach.atlassian.net/browse/SPASDK-286)
+- SPASDK-286 fix: address MR review comments (round 1) [`#SPASDK-286`](https://bloomreach.atlassian.net/browse/SPASDK-286)
+- SPASDK-286 chore: make debug logging opt-in in the example apps [`#SPASDK-286`](https://bloomreach.atlassian.net/browse/SPASDK-286)
+- SPASDK-286 fix: mask the preview token in debug output [`#SPASDK-286`](https://bloomreach.atlassian.net/browse/SPASDK-286)
+- SPASDK-291 chore: remove CodeRabbit from the fix-issue command [`#SPASDK-291`](https://bloomreach.atlassian.net/browse/SPASDK-291)
+- SPASDK-285 fix: resolve advisories published after the first audit round [`#SPASDK-285`](https://bloomreach.atlassian.net/browse/SPASDK-285)
+- SPASDK-288 fix: address MR review comments (round 2) [`#SPASDK-288`](https://bloomreach.atlassian.net/browse/SPASDK-288)
+- SPASDK-288 fix: address MR review comments (round 1) [`#SPASDK-288`](https://bloomreach.atlassian.net/browse/SPASDK-288)
+- SPASDK-288 feat: add /release command to walk through the SPA SDK release [`#SPASDK-288`](https://bloomreach.atlassian.net/browse/SPASDK-288)
+- SPASDK-285 fix: use VITE_ prefix for lit example multi-tenant flag [`#SPASDK-285`](https://bloomreach.atlassian.net/browse/SPASDK-285)
+- SPASDK-285 fix: resolve dependency audit advisories [`#SPASDK-285`](https://bloomreach.atlassian.net/browse/SPASDK-285)
+- SPASDK-281 fix(docs): restore table of contents highlight for daisyUI 5 [`#SPASDK-281`](https://bloomreach.atlassian.net/browse/SPASDK-281)
+- SPASDK-281 chore: upgrade docs to Astro 7, Tailwind 4 and daisyUI 5 [`#SPASDK-281`](https://bloomreach.atlassian.net/browse/SPASDK-281)
+- SPASDK-281 chore: build on Node 22.23.4 (brxm-spa-sdk-pnpm-22-8 agent) [`#SPASDK-281`](https://bloomreach.atlassian.net/browse/SPASDK-281)
+- SPASDK-282 chore: migrate examples/react from Create React App to Vite [`#SPASDK-282`](https://bloomreach.atlassian.net/browse/SPASDK-282)
+- SPASDK-283 chore: migrate remaining workspaces to eslint 9 flat config [`#SPASDK-283`](https://bloomreach.atlassian.net/browse/SPASDK-283)
+- SPASDK-280 chore: rename brXM to Bloomreach Content in example apps [`#SPASDK-280`](https://bloomreach.atlassian.net/browse/SPASDK-280)
+- SPASDK-284 fix: make the npx fallback work under pnpm scripts [`#SPASDK-284`](https://bloomreach.atlassian.net/browse/SPASDK-284)
+- SPASDK-287 Use the spa-sdk deploy key to fetch tags in the release stage [`#SPASDK-287`](https://bloomreach.atlassian.net/browse/SPASDK-287)
+- SPASDK-284 chore: drop heroku CLI devDependency and run it through npx [`#SPASDK-284`](https://bloomreach.atlassian.net/browse/SPASDK-284)
+
+#### [spa-sdk-28.2.0](https://github.com/bloomreach/spa-sdk/compare/spa-sdk-28.1.0...spa-sdk-28.2.0)
+
+> 29 October 2026
 
 - SPASDK-278 Port the brxm /fix-issue Claude Code command to spa-sdk [`#257`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/257)
 - SPASDK-277 Fix moderate+ dependency vulnerabilities in tooling, examples and docs [`#258`](https://code.bloomreach.com/engineering/xm/spa-sdk/-/merge_requests/258)
+- SPASDK-277 Bumping versions to 28.2.0 [`#SPASDK-277`](https://bloomreach.atlassian.net/browse/SPASDK-277)
 - SPASDK-278 fix: address review findings in /fix-issue command [`#SPASDK-278`](https://bloomreach.atlassian.net/browse/SPASDK-278)
 - SPASDK-277 chore: drop picomatch 2.3.1 pin with explicit TypeScript include [`#SPASDK-277`](https://bloomreach.atlassian.net/browse/SPASDK-277)
 - SPASDK-277 chore: refresh vulnerable transitive dependencies and pin same-major fixes [`#SPASDK-277`](https://bloomreach.atlassian.net/browse/SPASDK-277)
@@ -949,7 +993,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - SPASDK-129 Remove endpointQueryParameter [`#SPASDK-129`](https://bloomreach.atlassian.net/browse/SPASDK-129)
 - TRIVIAL Fix bash name substitution in heroku deploy script [`721b468`](https://github.com/bloomreach/spa-sdk/commit/721b46871e938630f3f3a51ca9343425868f8c49)
 
-### [spa-sdk-16.0.0](https://github.com/bloomreach/spa-sdk/compare/spa-sdk-15.5.0...spa-sdk-16.0.0)
+### [spa-sdk-16.0.0](https://github.com/bloomreach/spa-sdk/compare/v15.5.1...spa-sdk-16.0.0)
 
 > 16 August 2022
 
@@ -969,6 +1013,12 @@ All notable changes to this project will be documented in this file. Dates are d
 - SPASDK-124 Add 'dev' script to all packages for easy development start [`#SPASDK-124`](https://bloomreach.atlassian.net/browse/SPASDK-124)
 - SPASDK-123 Add getLocale to Page object [`#SPASDK-123`](https://bloomreach.atlassian.net/browse/SPASDK-123)
 - SPASDK-119 Improve heroku deploy speed by using lerna filter flags [`#SPASDK-119`](https://bloomreach.atlassian.net/browse/SPASDK-119)
+
+#### [v15.5.1](https://github.com/bloomreach/spa-sdk/compare/spa-sdk-15.5.0...v15.5.1)
+
+> 24 June 2022
+
+- TRIVIAL Bump versions to 15.5.1 [`94d2699`](https://github.com/bloomreach/spa-sdk/commit/94d26991ce5e8d4f2916aa6756b0c927b721a25e)
 
 #### [spa-sdk-15.5.0](https://github.com/bloomreach/spa-sdk/compare/spa-sdk-15.4.6...spa-sdk-15.5.0)
 

@@ -26,12 +26,12 @@ export default function App(): JSX.Element {
 
   let configuration: Configuration = {
     path: `${location.pathname}${location.search}`,
-    endpoint: process.env.REACT_APP_BRXM_ENDPOINT,
+    endpoint: import.meta.env.VITE_BRXM_ENDPOINT,
     httpClient: axios,
-    debug: true,
+    debug: import.meta.env.VITE_BR_DEBUG === 'true',
   };
 
-  if (!process.env.REACT_APP_BRXM_ENDPOINT && process.env.REACT_APP_BR_MULTI_TENANT_SUPPORT) {
+  if (!import.meta.env.VITE_BRXM_ENDPOINT && import.meta.env.VITE_BR_MULTI_TENANT_SUPPORT === 'true') {
     const endpointQueryParameter = 'endpoint';
     const { searchParams } = extractSearchParams(configuration.path!, [endpointQueryParameter].filter(Boolean));
 
@@ -53,7 +53,7 @@ export default function App(): JSX.Element {
               <nav className="navbar navbar-expand-sm navbar-dark sticky-top bg-dark" role="navigation">
                 <div className="container">
                   <Link to={page.getUrl('/')} className="navbar-brand">
-                    {page.getTitle() || 'brXM + React = ♥️'}
+                    {page.getTitle() || 'Bloomreach Content + React = ♥️'}
                   </Link>
                   <div className="collapse navbar-collapse">
                     <BrComponent path="menu" page={page} mapping={pageMapping} component={component}>
