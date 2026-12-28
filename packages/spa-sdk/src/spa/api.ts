@@ -32,7 +32,7 @@ export interface ApiOptions {
 
   /**
    * Current API version.
-   * By default, the compatible with the current setup version will be chosen.
+   * By default, the version compatible with the current setup will be chosen.
    */
   apiVersion?: string;
 

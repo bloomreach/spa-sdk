@@ -4,7 +4,7 @@ generated with [Create Vue](https://github.com/vuejs/create-vue).
 
 ## Install and run
 
-This example is part of a monorepo and other packages will have to be build in order for this example to run. Read more
+This example is part of a monorepo and other packages will have to be built in order for this example to run. Read more
 in the [root README](../../README.md#development) on how to install, build and run the examples.
 
 ## Available scripts

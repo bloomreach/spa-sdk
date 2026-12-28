@@ -449,7 +449,7 @@ export class NewsComponent {
   // ...
 }
 ```
-### State Transfering
+### State Transferring
 
 The `br-page` component supports
 [TransferState](https://angular.io/api/platform-browser/TransferState) without

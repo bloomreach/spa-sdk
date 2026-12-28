@@ -53,7 +53,7 @@ interface HandlerWithOptions extends Handler {
    * Customizes Express middleware for the Relevance Module integration.
    * @see https://www.npmjs.com/package/cookie#options
    * @param options Options for the cookie serializer.
-   * @return Customed middlware.
+   * @return Customized middleware.
    */
   withOptions(options?: Options): Handler;
 }

@@ -41,7 +41,7 @@ APP_PACKAGE=$(node -p -e "require('./$APP_PATH/package.json').name")
 echo "Deploying ${APP_PACKAGE} as ${NAME} app using path ${APP_PATH}";
 echo '-----------------------------------------------------------------------------'
 
-# Common heroku settup for both ssr and csr apps
+# Common heroku setup for both ssr and csr apps
 heroku apps:destroy --app=$NAME --confirm $NAME || true
 heroku apps:create --app=$NAME --team=$HEROKU_TEAM
 
